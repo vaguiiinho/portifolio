@@ -165,18 +165,12 @@ const DEFAULT_CONFIG = {
   } satisfies SiteContent['testimonialsContent'],
   contactContent: {
     pt: {
-      title: 'Pronto para conversar?', subtitle: 'Entre em contato com o contexto do seu projeto.', contactTitle: 'Canais diretos', contactDescription: 'Escolha o canal mais rápido para você.', contactNote: 'Informe contexto, prazo e objetivo para acelerar a resposta.',
-      paths: [
-        { title: 'Sou recrutador', description: 'Quero conhecer os cases e o currículo.', ctaLabel: 'Ver currículo', ctaHref: '/curriculo', secondaryLabel: 'LinkedIn', secondaryHref: 'https://www.linkedin.com/in/vagner-silv4/' },
-      ],
-      formLabels: { name: 'Nome', email: 'E-mail', subject: 'Assunto', message: 'Mensagem' }, formPlaceholders: { name: 'Seu nome', email: 'voce@empresa.com', subject: 'Landing page, dashboard ou API?', message: 'Conte brevemente o que você precisa entregar...' }, submitButton: 'Enviar mensagem', submittingText: 'Enviando...',
+      title: 'Contato', subtitle: 'Canais diretos para oportunidades, projetos e conversas profissionais.', contactTitle: 'Informações de contato', contactDescription: 'Escolha o canal mais conveniente. WhatsApp e e-mail são as opções mais rápidas.', contactNote: 'Normalmente respondo em até um dia útil.',
+      name: 'Vagner Silva', phone: '+55 11 99999-9999', whatsapp: '+55 11 99999-9999', email: 'vaguiiinho5@gmail.com', linkedin: 'https://www.linkedin.com/in/vagner-silv4/', github: 'https://github.com/vaguiiinho',
     },
     en: {
-      title: 'Ready to talk?', subtitle: 'Get in touch with your project context.', contactTitle: 'Direct channels', contactDescription: 'Choose the fastest channel for you.', contactNote: 'Share the context, deadline and goal to speed up my reply.',
-      paths: [
-        { title: "I'm a recruiter", description: 'I want to see the cases and resume.', ctaLabel: 'View resume', ctaHref: '/curriculo', secondaryLabel: 'LinkedIn', secondaryHref: 'https://www.linkedin.com/in/vagner-silv4/' },
-      ],
-      formLabels: { name: 'Name', email: 'Email', subject: 'Subject', message: 'Message' }, formPlaceholders: { name: 'Your name', email: 'you@company.com', subject: 'Landing page, dashboard or API?', message: 'Briefly tell me what you need to deliver...' }, submitButton: 'Send message', submittingText: 'Sending...',
+      title: 'Contact', subtitle: 'Direct channels for opportunities, projects and professional conversations.', contactTitle: 'Contact information', contactDescription: 'Choose the most convenient channel. WhatsApp and email are the fastest options.', contactNote: 'I usually reply within one business day.',
+      name: 'Vagner Silva', phone: '+55 11 99999-9999', whatsapp: '+55 11 99999-9999', email: 'vaguiiinho5@gmail.com', linkedin: 'https://www.linkedin.com/in/vagner-silv4/', github: 'https://github.com/vaguiiinho',
     },
   } satisfies SiteContent['contactContent'],
 };
@@ -216,7 +210,7 @@ function cloneTestimonialsContent(value: TestimonialsContent): TestimonialsConte
 }
 
 function cloneContactContent(value: ContactContent): ContactContent {
-  return { ...value, paths: value.paths.map((path) => ({ ...path })), formLabels: { ...value.formLabels }, formPlaceholders: { ...value.formPlaceholders } };
+  return { ...value };
 }
 
 function normalizeLocalizedValue<T>(

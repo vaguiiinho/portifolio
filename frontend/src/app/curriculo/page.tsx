@@ -202,7 +202,7 @@ export default async function ResumePage() {
         </Container>
       </section>
 
-      <Footer siteName={config.siteName} locale={locale} />
+      <Footer siteName={config.siteName} locale={locale} contactContent={config.contactContent} />
     </main>
   )
 }

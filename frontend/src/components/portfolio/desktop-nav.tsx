@@ -11,7 +11,7 @@ export function DesktopNav({ locale, showServices = true }: DesktopNavProps) {
   const navLinks = getNavLinks(locale).filter((link) => showServices || link.href !== "/servicos")
 
   return (
-    <div className="hidden md:flex items-center gap-8">
+    <div className="hidden items-center gap-6 lg:flex">
       {navLinks.map((link) => (
         <AppLink
           key={link.name}

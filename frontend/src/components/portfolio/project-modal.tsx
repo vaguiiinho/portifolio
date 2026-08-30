@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, ExternalLink, Github, CheckCircle2, Play, PencilLine, Trash2 } from "lucide-react"
 import { RemoveScroll } from "react-remove-scroll"
@@ -22,6 +23,7 @@ interface ProjectModalProps {
 export function ProjectModal({ project, onClose, onEdit, onDelete, canManage = false, locale }: ProjectModalProps) {
   const projectContent = getProjectsContent(locale)
   const initial = project?.title?.charAt(0) || "P"
+  const imageUrl = resolveMediaUrl(project?.imageUrl)
   const sections = [
     {
       title: project?.problemTitle || projectContent.modal.sections[0].title,
@@ -73,10 +75,22 @@ export function ProjectModal({ project, onClose, onEdit, onDelete, canManage = f
               </button>
 
               {/* Banner */}
-              <div className="relative aspect-video bg-gradient-to-br from-accent/20 to-secondary flex items-center justify-center">
-                <div className="text-8xl font-bold text-muted-foreground/20">
-                  {initial}
-                </div>
+              <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-accent/20 to-secondary">
+                {imageUrl ? (
+                  <Image
+                    src={imageUrl}
+                    alt={`Capa do projeto ${project.title}`}
+                    fill
+                    sizes="(min-width: 768px) 768px, 100vw"
+                    unoptimized
+                    priority
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="text-8xl font-bold text-muted-foreground/20">
+                    {initial}
+                  </div>
+                )}
               </div>
 
               {/* Content */}

@@ -99,7 +99,7 @@ export function buildProjectPayload(values: ProjectFormState): ProjectPayload {
   return payload
 }
 
-export function buildProjectFormData(values: ProjectFormState, videoFile: File | null, locale: Locale) {
+export function buildProjectFormData(values: ProjectFormState, videoFile: File | null, imageFile: File | null, locale: Locale) {
   const payload = buildProjectPayload(values)
   const formData = new FormData()
 
@@ -119,6 +119,10 @@ export function buildProjectFormData(values: ProjectFormState, videoFile: File |
     formData.append("videoFile", videoFile)
   } else if (payload.videoUrl) {
     formData.append("videoUrl", payload.videoUrl)
+  }
+
+  if (imageFile) {
+    formData.append("imageFile", imageFile)
   }
 
   formData.append("featured", String(values.featured))

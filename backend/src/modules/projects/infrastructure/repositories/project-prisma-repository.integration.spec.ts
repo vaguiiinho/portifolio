@@ -61,15 +61,17 @@ describe('ProjectPrismaRepository (Integration)', () => {
       'Test Project',
       'Description',
       ['TypeScript'],
-      'github.com',
-      'live.com',
+      'https://github.com/example/project',
+      'https://example.com',
       new Date(),
       true,
     );
+    project.updateImageUrl('https://images.example.com/project.webp');
 
     const created = await repository.create(project);
     expect(created.id).toBe('1');
     expect(created.title).toBe('Test Project');
+    expect(created.imageUrl).toBe('https://images.example.com/project.webp');
 
     const found = await repository.findById('1');
     expect(found).toBeTruthy();

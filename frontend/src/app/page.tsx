@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Navbar, Hero, HomeHub, Testimonials, ConversionMetrics, Footer } from "@/components/portfolio"
+import { Navbar, Hero, HomeHub, Testimonials, Footer } from "@/components/portfolio"
 import { MetricBeacon } from "@/components/portfolio/metric-beacon"
 import { fetchSiteConfig } from "@/lib/site-config"
 import { getLocale } from "@/lib/locale-server"
@@ -31,11 +31,10 @@ export default async function HomePage() {
     <main className="relative">
       <MetricBeacon eventKey="page:home" />
       <Navbar siteName={config.siteName} locale={locale} showServices={showServices} />
-      <Hero siteName={config.siteName} locale={locale} showServices={showServices} />
+      <Hero locale={locale} showServices={showServices} />
       <HomeHub locale={locale} showServices={showServices} />
       <Testimonials locale={locale} content={config.testimonialsContent} />
-      <ConversionMetrics locale={locale} />
-      <Footer siteName={config.siteName} locale={locale} />
+      <Footer siteName={config.siteName} locale={locale} contactContent={config.contactContent} />
     </main>
   )
 }

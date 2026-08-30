@@ -26,7 +26,7 @@ export function HeroContent({ stats, locale, showServices = true }: HeroContentP
           {heroContent.availabilityText}
         </div>
 
-        <h1 className="text-4xl font-bold tracking-tight leading-tight text-balance sm:text-5xl lg:text-6xl">
+        <h1 className="text-3xl font-bold tracking-tight leading-tight text-balance sm:text-4xl lg:text-5xl">
           {heroContent.title}{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent/60">
             {heroContent.titleHighlight}

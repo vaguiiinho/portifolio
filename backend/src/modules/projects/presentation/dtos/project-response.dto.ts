@@ -8,6 +8,7 @@ export interface ProjectResponseDto {
   githubUrl: string;
   liveUrl: string;
   videoUrl?: string;
+  imageUrl?: string;
   problemTitle?: string;
   problemDescription?: string;
   solutionTitle?: string;

@@ -13,6 +13,7 @@ export interface CreateProjectInput {
   githubUrl?: string;
   liveUrl?: string;
   videoUrl?: string;
+  imageUrl?: string;
   problemTitle?: string;
   problemDescription?: string;
   solutionTitle?: string;
@@ -54,6 +55,7 @@ export class CreateProject {
       input.resultDescription,
       input.localizedContent,
       input.captions,
+      input.imageUrl,
     );
 
     return toProjectResult(await this.projectRepository.create(project));

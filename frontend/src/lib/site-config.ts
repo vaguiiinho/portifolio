@@ -22,8 +22,8 @@ export interface SiteConfig {
 
 export const siteDefaults = {
   domain: 'localhost:3000',
-  email: '',
-  github: '',
+  email: 'vaguiiinho5@gmail.com',
+  github: 'https://github.com/vaguiiinho',
   linkedin: 'https://www.linkedin.com/in/vagner-silv4/',
   siteName: 'Vagner Silva',
   description:

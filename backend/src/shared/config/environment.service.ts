@@ -37,8 +37,14 @@ export class EnvironmentService {
         ? process.env.NODE_ENV === 'production'
         : this.boolean('AUTH_COOKIE_SECURE');
 
-    if (process.env.NODE_ENV === 'production' && !secure) {
-      throw new Error('AUTH_COOKIE_SECURE must be true in production');
+    if (
+      process.env.NODE_ENV === 'production' &&
+      !secure &&
+      !this.isLocalHttpOrigin()
+    ) {
+      throw new Error(
+        'AUTH_COOKIE_SECURE must be true in production unless CORS_ORIGIN is a local HTTP origin',
+      );
     }
 
     return secure;
@@ -101,5 +107,18 @@ export class EnvironmentService {
     if (value === 'true') return true;
     if (value === 'false') return false;
     throw new Error(`${name} must be true or false`);
+  }
+
+  private isLocalHttpOrigin(): boolean {
+    try {
+      const origin = new URL(this.corsOrigin);
+
+      return (
+        origin.protocol === 'http:' &&
+        ['localhost', '127.0.0.1', '::1'].includes(origin.hostname)
+      );
+    } catch {
+      return false;
+    }
   }
 }

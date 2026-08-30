@@ -30,7 +30,7 @@ export default async function ContactPage() {
   const contactPageContent = getContactContent(locale)
 
   return (
-    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:contact" showServices={hasServicesContent(config.servicesContent, locale)}>
+    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:contact" showServices={hasServicesContent(config.servicesContent, locale)} contactContent={config.contactContent}>
       <RouteIntro
         title={contactPageContent.title}
         subtitle={contactPageContent.subtitle}

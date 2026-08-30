@@ -1,6 +1,7 @@
 "use client"
 
 import type { MouseEvent } from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { ExternalLink, Github, Eye } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -8,12 +9,13 @@ import { Badge } from "./badge"
 import { cn } from "@/lib/utils"
 import { getProjectsContent } from "@/lib/content/localized"
 import type { Locale } from "@/lib/locale"
+import { resolveMediaUrl } from "@/lib/api"
 
 export interface Project {
   id: string
   title: string
   description: string
-  image: string
+  imageUrl?: string
   techStack: string[]
   liveUrl?: string
   githubUrl?: string
@@ -41,6 +43,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index, onClick, onDetailsClick, showDetailsAction = false, locale }: ProjectCardProps) {
   const projectContent = getProjectsContent(locale)
   const initial = project.title?.charAt(0) || "P"
+  const imageUrl = resolveMediaUrl(project.imageUrl)
   const fallbackDescriptions =
     locale === "en"
       ? {
@@ -79,13 +82,13 @@ export function ProjectCard({ project, index, onClick, onDetailsClick, showDetai
         <div className="relative">
           {/* Image */}
           <div className="relative aspect-video overflow-hidden bg-secondary">
-            <div 
-              className="w-full h-full bg-gradient-to-br from-secondary to-muted flex items-center justify-center"
-            >
-              <div className="text-6xl font-bold text-muted-foreground/20">
-                {initial}
+            {imageUrl ? (
+              <Image src={imageUrl} alt={`Capa do projeto ${project.title}`} fill sizes="(min-width: 1024px) 33vw, 100vw" unoptimized className="object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-muted">
+                <div className="text-6xl font-bold text-muted-foreground/20">{initial}</div>
               </div>
-            </div>
+            )}
             
             {/* Overlay on Hover */}
             <div className="absolute inset-0 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">

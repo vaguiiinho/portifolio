@@ -7,13 +7,15 @@ interface RouteIntroProps {
   subtitle: ReactNode
   actions?: ReactNode
   align?: "left" | "center"
+  compact?: boolean
 }
 
-export function RouteIntro({ eyebrow, title, subtitle, actions, align = "left" }: RouteIntroProps) {
+export function RouteIntro({ eyebrow, title, subtitle, actions, align = "left", compact = false }: RouteIntroProps) {
   const alignment = align === "center" ? "items-center text-center" : "items-start text-left"
+  const spacing = compact ? "pt-20 pb-8 sm:pt-24 sm:pb-10" : "pt-28 pb-16 sm:pt-32 sm:pb-20"
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
+    <section className={`relative overflow-hidden ${spacing}`}>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(84,130,255,0.16),_transparent_45%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.06),_transparent_30%)]" />
       <Container className="relative">
         <div className={`flex max-w-4xl flex-col gap-6 ${alignment}`}>

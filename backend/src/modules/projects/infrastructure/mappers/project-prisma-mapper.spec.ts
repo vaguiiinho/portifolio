@@ -19,5 +19,6 @@ describe('ProjectPrismaMapper', () => {
     expect(persisted.githubUrl).toBeNull();
     expect(persisted.liveUrl).toBeNull();
     expect(persisted.videoUrl).toBeNull();
+    expect(persisted.imageUrl).toBeNull();
   });
 });

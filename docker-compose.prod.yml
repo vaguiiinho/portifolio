@@ -21,6 +21,7 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_URL: /api
+    image: vaguiiinho/portfolio-web:1.0.2 
     container_name: web
     restart: unless-stopped
     environment:
@@ -38,6 +39,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: vaguiiinho/portfolio-api:1.0.1
     container_name: api
     restart: unless-stopped
     depends_on:
@@ -50,6 +52,8 @@ services:
       # Match the public origin served by Nginx. Set CORS_ORIGIN in the root
       # .env when deploying with a domain, e.g. https://portfolio.example.com.
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost}
+    volumes:
+      - portfolio_uploads:/app/uploads
     healthcheck:
       test: ["CMD", "node", "healthcheck.js"]
       interval: 30s
@@ -84,3 +88,4 @@ networks:
 
 volumes:
   postgres-data:
+  portfolio_uploads:

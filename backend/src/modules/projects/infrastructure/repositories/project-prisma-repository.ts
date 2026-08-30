@@ -25,10 +25,12 @@ export class ProjectPrismaRepository implements IProjectRepository {
 
   async create(project: Project): Promise<Project> {
     const videoUrl = await this.persistVideoReference(project.videoUrl);
+    const imageUrl = await this.persistImageReference(project.imageUrl);
     const created = await this.prisma.project.create({
       data: {
         ...ProjectPrismaMapper.toPersistence(project),
         videoUrl: videoUrl || null,
+        imageUrl: imageUrl || null,
       },
     });
     return ProjectPrismaMapper.toDomain(created);
@@ -36,6 +38,7 @@ export class ProjectPrismaRepository implements IProjectRepository {
 
   async update(project: Project): Promise<Project> {
     const videoUrl = await this.persistVideoReference(project.videoUrl);
+    const imageUrl = await this.persistImageReference(project.imageUrl);
     const updated = await this.prisma.project.update({
       where: { id: project.id },
       data: (() => {
@@ -44,7 +47,7 @@ export class ProjectPrismaRepository implements IProjectRepository {
           createdAt: _createdAt,
           ...data
         } = ProjectPrismaMapper.toPersistence(project);
-        return { ...data, videoUrl: videoUrl || null };
+        return { ...data, videoUrl: videoUrl || null, imageUrl: imageUrl || null };
       })(),
     });
     return ProjectPrismaMapper.toDomain(updated);
@@ -87,6 +90,32 @@ export class ProjectPrismaRepository implements IProjectRepository {
         return '.mov';
       default:
         return extname(mimeType.split('/').pop() ?? '') || '.mp4';
+    }
+  }
+
+  private async persistImageReference(
+    imageUrl?: string,
+  ): Promise<string | undefined> {
+    if (!imageUrl || imageUrl.startsWith('/uploads/')) return imageUrl;
+    if (!imageUrl.startsWith('data:image/')) return imageUrl;
+
+    const match = imageUrl.match(/^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i);
+    if (!match) return imageUrl;
+
+    const uploadsDir = join(process.cwd(), 'uploads', 'projects');
+    const fileName = `${randomUUID()}${this.imageExtension(match[1])}`;
+    await mkdir(uploadsDir, { recursive: true });
+    await writeFile(join(uploadsDir, fileName), Buffer.from(match[2], 'base64'));
+    return `/uploads/projects/${fileName}`;
+  }
+
+  private imageExtension(mimeType: string): string {
+    switch (mimeType.toLowerCase()) {
+      case 'image/jpeg': return '.jpg';
+      case 'image/png': return '.png';
+      case 'image/webp': return '.webp';
+      case 'image/gif': return '.gif';
+      default: return '.img';
     }
   }
 }

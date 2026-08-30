@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type ChangeEvent, type FormEvent } from "react"
+import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, Loader2, Plus, PencilLine, Upload } from "lucide-react"
 import { RemoveScroll } from "react-remove-scroll"
@@ -36,9 +37,11 @@ export function ProjectFormModal({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [selectedVideoFile, setSelectedVideoFile] = useState<File | null>(null)
+  const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null)
   const projectFormContent = getProjectFormContent(locale)
   const isEditing = Boolean(project)
   const currentVideoUrl = resolveMediaUrl(project?.videoUrl)
+  const currentImageUrl = resolveMediaUrl(project?.imageUrl)
   const title = isEditing ? projectFormContent.titleEdit : projectFormContent.titleNew
   const submitLabel = isEditing ? projectFormContent.submitLabelEdit : projectFormContent.submitLabelNew
   const Icon = isEditing ? PencilLine : Plus
@@ -55,6 +58,10 @@ export function ProjectFormModal({
     setValues((current) => ({ ...current, videoUrl: "" }))
   }
 
+  function handleImageFileChange(event: ChangeEvent<HTMLInputElement>) {
+    setSelectedImageFile(event.target.files?.[0] ?? null)
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -68,7 +75,7 @@ export function ProjectFormModal({
     try {
       setIsSubmitting(true)
       setError(null)
-      const formData = buildProjectFormData(values, selectedVideoFile, locale)
+      const formData = buildProjectFormData(values, selectedVideoFile, selectedImageFile, locale)
 
       if (project) {
         await updateProject(project.id, formData)
@@ -202,6 +209,30 @@ export function ProjectFormModal({
                         setValues((current) => ({ ...current, videoUrl: event.target.value }))
                       }
                     />
+                  </div>
+                  <div className="space-y-2">
+                    {currentImageUrl && (
+                      <div className="overflow-hidden rounded-2xl border border-border bg-secondary/20">
+                        <Image src={currentImageUrl} alt={projectFormContent.helperText.imageCurrent} width={1200} height={675} unoptimized className="aspect-video w-full object-cover" />
+                      </div>
+                    )}
+                    <label htmlFor="project-image-file" className="flex items-center gap-2 text-sm font-medium">
+                      <Upload className="h-4 w-4" />
+                      {projectFormContent.labels.imageFile}
+                    </label>
+                    <input
+                      id="project-image-file"
+                      name="imageFile"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      onChange={handleImageFileChange}
+                      className="block w-full text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-secondary file:px-4 file:py-2 file:text-sm file:font-medium file:text-foreground hover:file:bg-secondary/80"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      {selectedImageFile
+                        ? `${projectFormContent.helperText.selectedFilePrefix}: ${selectedImageFile.name}`
+                        : projectFormContent.helperText.imageUpload}
+                    </p>
                   </div>
                   <div className="space-y-2">
                     {currentVideoUrl && (

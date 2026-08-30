@@ -1,12 +1,14 @@
+name: portifolio-local
+
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: postgres
+    container_name: portifolio-local-postgres
     restart: unless-stopped
     env_file:
       - ./.env
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - ./postgres-data:/var/lib/postgresql/data
     healthcheck:

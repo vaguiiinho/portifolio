@@ -13,6 +13,14 @@ export class ProjectUrl {
     return this.httpUrl(normalized, 'Project video URL');
   }
 
+  static image(value?: string): string | undefined {
+    const normalized = value?.trim();
+    if (!normalized) return undefined;
+    if (normalized.startsWith('/uploads/')) return normalized;
+    if (/^data:image\/[\w.+-]+;base64,/.test(normalized)) return normalized;
+    return this.httpUrl(normalized, 'Project image URL');
+  }
+
   private static httpUrl(value: string, field: string): string {
     try {
       const url = new URL(value);

@@ -47,6 +47,7 @@ describe('CreateProject', () => {
       techStack: ['TypeScript', 'NestJS'],
       githubUrl: 'https://github.com/test',
       liveUrl: 'https://live.com',
+      imageUrl: 'https://images.example.com/project.webp',
       featured: true,
     };
 
@@ -60,6 +61,7 @@ describe('CreateProject', () => {
       new Date(),
       true,
     );
+    mockProject.updateImageUrl(input.imageUrl);
 
     mockRepository.create.mockResolvedValue(mockProject);
 
@@ -70,6 +72,7 @@ describe('CreateProject', () => {
     expect(result).toEqual(expect.objectContaining(mockProject.toJSON()));
     expect(result.title).toBe(input.title);
     expect(result.featured).toBe(true);
+    expect(result.imageUrl).toBe(input.imageUrl);
   });
 
   it('should create project with empty urls if not provided', async () => {

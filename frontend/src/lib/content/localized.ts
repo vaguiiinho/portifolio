@@ -5,19 +5,17 @@ export function getNavLinks(locale: Locale) {
   return locale === "en"
     ? [
         { name: "Home", href: "/" },
-        { name: "Services", href: "/servicos" },
         { name: "Projects", href: "/projetos" },
-        { name: "Resume", href: "/curriculo" },
+        { name: "Services", href: "/servicos" },
         { name: "About", href: "/sobre" },
-        { name: "Contact", href: "/contato" },
+        { name: "Resume", href: "/curriculo" },
       ]
     : [
         { name: "Início", href: "/" },
-        { name: "Serviços", href: "/servicos" },
         { name: "Projetos", href: "/projetos" },
-        { name: "Currículo", href: "/curriculo" },
+        { name: "Serviços", href: "/servicos" },
         { name: "Sobre", href: "/sobre" },
-        { name: "Contato", href: "/contato" },
+        { name: "Currículo", href: "/curriculo" },
       ]
 }
 
@@ -25,7 +23,7 @@ export function getShellCtaContent(locale: Locale) {
   return locale === "en"
     ? {
         navbar: {
-          primaryLabel: "Request quote",
+          primaryLabel: "Let's talk",
           primaryHref: portfolioRoutes.contact,
           secondaryLabel: "View resume",
           secondaryHref: portfolioRoutes.resume,
@@ -41,7 +39,7 @@ export function getShellCtaContent(locale: Locale) {
       }
     : {
         navbar: {
-          primaryLabel: "Pedir orçamento",
+          primaryLabel: "Falar comigo",
           primaryHref: portfolioRoutes.contact,
           secondaryLabel: "Ver currículo",
           secondaryHref: portfolioRoutes.resume,
@@ -248,74 +246,30 @@ export function getAboutContent(locale: Locale) {
 export function getContactContent(locale: Locale) {
   return locale === "en"
     ? {
-        title: "Ready to talk?",
-        subtitle:
-          "If you need a portfolio, landing page, dashboard, API or integration, send me the context and I'll reply with the clearest next step.",
-        contactTitle: "Direct channels",
-        contactDescription:
-          "Pick the fastest channel for you. I prioritize objective contact and respond within 24 business hours.",
-        contactNote:
-          "If you prefer, send me the context, the deadline and the project goal. That speeds up my reply.",
-        paths: [
-          {
-            title: "I'm a recruiter",
-            description:
-              "I want to quickly understand your background, resume and stack to assess technical and communication fit.",
-            ctaLabel: "View resume",
-            ctaHref: portfolioRoutes.resume,
-            secondaryLabel: "LinkedIn",
-            secondaryHref: "https://www.linkedin.com/in/vagner-silv4/",
-          },
-        ],
-        formLabels: {
-          name: "Name",
-          email: "Email",
-          subject: "Subject",
-          message: "Message",
-        },
-        formPlaceholders: {
-          name: "Your name",
-          email: "you@company.com",
-          subject: "Landing page, dashboard or API?",
-          message: "Briefly tell me what you need to deliver...",
-        },
-        submitButton: "Send message",
-        submittingText: "Sending...",
+        title: "Contact",
+        subtitle: "Direct channels for opportunities, projects and professional conversations.",
+        contactTitle: "Contact information",
+        contactDescription: "Choose the most convenient channel. WhatsApp and email are the fastest options.",
+        contactNote: "I usually reply within one business day.",
+        name: "Vagner Silva",
+        phone: "+55 11 99999-9999",
+        whatsapp: "+55 11 99999-9999",
+        email: "vaguiiinho5@gmail.com",
+        linkedin: "https://www.linkedin.com/in/vagner-silv4/",
+        github: "https://github.com/vaguiiinho",
       }
     : {
-        title: "Pronto para conversar?",
-        subtitle:
-          "Se você precisa de um portfólio, landing page, dashboard, API ou integração, me chame com o contexto e eu respondo com o próximo passo mais claro.",
-        contactTitle: "Canais diretos",
-        contactDescription:
-          "Escolha o canal mais rápido para você. Eu priorizo contato objetivo e retorno em até 24 horas úteis.",
-        contactNote:
-          "Se preferir, me mande o contexto, o prazo e o objetivo do projeto. Isso acelera a resposta.",
-        paths: [
-          {
-            title: "Sou recrutador",
-            description:
-              "Quero entender seu histórico, currículo e stack com rapidez para avaliar fit técnico e de comunicação.",
-            ctaLabel: "Ver currículo",
-            ctaHref: portfolioRoutes.resume,
-            secondaryLabel: "LinkedIn",
-            secondaryHref: "https://www.linkedin.com/in/vagner-silv4/",
-          },
-        ],
-        formLabels: {
-          name: "Nome",
-          email: "E-mail",
-          subject: "Assunto",
-          message: "Mensagem",
-        },
-        formPlaceholders: {
-          name: "Seu nome",
-          email: "voce@empresa.com",
-          subject: "Landing page, dashboard ou API?",
-          message: "Conte brevemente o que você precisa entregar...",
-        },
-        submitButton: "Enviar mensagem",
-        submittingText: "Enviando...",
+        title: "Contato",
+        subtitle: "Canais diretos para oportunidades, projetos e conversas profissionais.",
+        contactTitle: "Informações de contato",
+        contactDescription: "Escolha o canal mais conveniente. WhatsApp e e-mail são as opções mais rápidas.",
+        contactNote: "Normalmente respondo em até um dia útil.",
+        name: "Vagner Silva",
+        phone: "+55 11 99999-9999",
+        whatsapp: "+55 11 99999-9999",
+        email: "vaguiiinho5@gmail.com",
+        linkedin: "https://www.linkedin.com/in/vagner-silv4/",
+        github: "https://github.com/vaguiiinho",
       }
 }
 
@@ -522,6 +476,7 @@ export function getProjectFormContent(locale: Locale) {
           liveUrl: "Live URL",
           videoUrl: "Video URL",
           videoFile: "Upload video file",
+          imageFile: "Upload cover image",
           problemTitle: "Problem title",
           problemDescription: "Problem description",
           solutionTitle: "Solution title",
@@ -548,6 +503,8 @@ export function getProjectFormContent(locale: Locale) {
           videoCurrent: "Current video",
           videoKeepExisting: "Leave the URL empty to keep it unchanged",
           videoUpload: "Optional. Uploading a file avoids the JSON body size limit.",
+          imageCurrent: "Current project cover",
+          imageUpload: "JPEG, PNG, WebP or GIF up to 8 MB.",
           detailsTitle: "Project blocks",
           detailsDescription: "Edit the three sections shown inside the project detail modal.",
           selectedFilePrefix: "Selected file",
@@ -577,6 +534,7 @@ export function getProjectFormContent(locale: Locale) {
           liveUrl: "URL online",
           videoUrl: "URL do vídeo",
           videoFile: "Enviar arquivo de vídeo",
+          imageFile: "Enviar imagem de capa",
           problemTitle: "Título do problema",
           problemDescription: "Descrição do problema",
           solutionTitle: "Título da solução",
@@ -603,6 +561,8 @@ export function getProjectFormContent(locale: Locale) {
           videoCurrent: "Vídeo atual",
           videoKeepExisting: "Deixe a URL vazia para manter como está",
           videoUpload: "Opcional. Enviar arquivo evita o limite do corpo JSON.",
+          imageCurrent: "Capa atual do projeto",
+          imageUpload: "JPEG, PNG, WebP ou GIF de até 8 MB.",
           detailsTitle: "Blocos do projeto",
           detailsDescription: "Edite as três seções exibidas no modal de detalhes do projeto.",
           selectedFilePrefix: "Arquivo selecionado",

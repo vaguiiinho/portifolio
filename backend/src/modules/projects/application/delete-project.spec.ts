@@ -41,8 +41,8 @@ describe('DeleteProject', () => {
       'Title',
       'Desc',
       ['Tech'],
-      'github',
-      'live',
+      'https://github.com/example/project',
+      'https://example.com',
       new Date(),
     );
 

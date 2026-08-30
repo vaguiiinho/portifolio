@@ -18,12 +18,27 @@ describe('ProjectUrl', () => {
     );
   });
 
+  it('accepts supported image URL formats', () => {
+    expect(ProjectUrl.image('https://example.com/cover.webp')).toBe(
+      'https://example.com/cover.webp',
+    );
+    expect(ProjectUrl.image('/uploads/projects/cover.webp')).toBe(
+      '/uploads/projects/cover.webp',
+    );
+    expect(ProjectUrl.image('data:image/png;base64,Y292ZXI=')).toBe(
+      'data:image/png;base64,Y292ZXI=',
+    );
+  });
+
   it('rejects malformed and unsupported URLs', () => {
     expect(() => ProjectUrl.external('ftp://example.com/repo')).toThrow(
       'Project external URL must be a valid HTTP(S) URL',
     );
     expect(() => ProjectUrl.video('invalid-url')).toThrow(
       'Project video URL must be a valid HTTP(S) URL',
+    );
+    expect(() => ProjectUrl.image('file:///tmp/cover.png')).toThrow(
+      'Project image URL must be a valid HTTP(S) URL',
     );
   });
 });

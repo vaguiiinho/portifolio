@@ -73,12 +73,25 @@ describe('Project', () => {
   it('should normalize and validate project URLs', () => {
     project.updateGithubUrl(' https://github.com/updated ');
     project.updateVideoUrl('https://example.com/demo.mp4');
+    project.updateImageUrl('https://example.com/cover.webp');
 
     expect(project.githubUrl).toBe('https://github.com/updated');
     expect(project.videoUrl).toBe('https://example.com/demo.mp4');
+    expect(project.imageUrl).toBe('https://example.com/cover.webp');
     expect(() => project.updateLiveUrl('ftp://example.com')).toThrow(
       'Project external URL must be a valid HTTP(S) URL',
     );
+  });
+
+  it('should update project media through details without mutating other fields', () => {
+    project.updateDetails({
+      imageUrl: '/uploads/projects/cover.webp',
+      videoUrl: '/uploads/projects/demo.mp4',
+    });
+
+    expect(project.imageUrl).toBe('/uploads/projects/cover.webp');
+    expect(project.videoUrl).toBe('/uploads/projects/demo.mp4');
+    expect(project.title).toBe(mockTitle);
   });
 
   it('should update featured', () => {

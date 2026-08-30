@@ -102,6 +102,36 @@ describe('ProjectsController', () => {
       expect(mockCreateProject.execute).toHaveBeenCalledWith(dto);
       expect(result).toEqual(mockProject);
     });
+
+    it('should map a valid uploaded image into the use case input', async () => {
+      const dto = { title: 'Title', description: 'Description', techStack: ['Tech'] };
+      const imageFile = {
+        mimetype: 'image/png',
+        buffer: Buffer.from('cover'),
+        size: 5,
+      } as never;
+      const mockProject = { id: '1', ...dto, githubUrl: '', liveUrl: '', imageUrl: 'stored', featured: false, createdAt: new Date() };
+      mockCreateProject.execute.mockResolvedValue(mockProject);
+
+      await controller.create(dto, { imageFile: [imageFile] });
+
+      expect(mockCreateProject.execute).toHaveBeenCalledWith(expect.objectContaining({
+        imageUrl: 'data:image/png;base64,Y292ZXI=',
+      }));
+    });
+
+    it('should reject a non-image cover upload', async () => {
+      const dto = { title: 'Title', description: 'Description', techStack: ['Tech'] };
+      const invalidFile = {
+        mimetype: 'text/plain',
+        buffer: Buffer.from('cover'),
+        size: 5,
+      } as never;
+
+      await expect(controller.create(dto, { imageFile: [invalidFile] })).rejects.toThrow(
+        'Image file must be an image MIME type',
+      );
+    });
   });
 
   describe('update', () => {

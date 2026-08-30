@@ -28,26 +28,18 @@ export interface TestimonialsContent {
   trustPoints: string[];
 }
 
-export interface ContactPathContent {
-  title: string;
-  description: string;
-  ctaLabel: string;
-  ctaHref: string;
-  secondaryLabel: string;
-  secondaryHref: string;
-}
-
 export interface ContactContent {
   title: string;
   subtitle: string;
   contactTitle: string;
   contactDescription: string;
   contactNote: string;
-  paths: ContactPathContent[];
-  formLabels: { name: string; email: string; subject: string; message: string };
-  formPlaceholders: { name: string; email: string; subject: string; message: string };
-  submitButton: string;
-  submittingText: string;
+  name: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  linkedin: string;
+  github: string;
 }
 
 export interface SiteContent {

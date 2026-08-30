@@ -12,6 +12,7 @@ export interface UpdateProjectInput {
   githubUrl?: string;
   liveUrl?: string;
   videoUrl?: string;
+  imageUrl?: string;
   problemTitle?: string;
   problemDescription?: string;
   solutionTitle?: string;

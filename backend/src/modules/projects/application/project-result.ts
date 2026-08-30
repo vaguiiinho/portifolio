@@ -8,6 +8,7 @@ export interface ProjectResult {
   githubUrl: string;
   liveUrl: string;
   videoUrl?: string;
+  imageUrl?: string;
   problemTitle?: string;
   problemDescription?: string;
   solutionTitle?: string;
@@ -29,6 +30,7 @@ export function toProjectResult(project: Project): ProjectResult {
     githubUrl: project.githubUrl,
     liveUrl: project.liveUrl,
     videoUrl: project.videoUrl,
+    imageUrl: project.imageUrl,
     problemTitle: project.problemTitle,
     problemDescription: project.problemDescription,
     solutionTitle: project.solutionTitle,

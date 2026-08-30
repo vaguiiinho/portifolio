@@ -42,8 +42,8 @@ describe('ListProjects', () => {
         'Project 1',
         'Desc 1',
         ['Tech1'],
-        'url1',
-        'url2',
+        'https://github.com/example/one',
+        'https://one.example.com',
         new Date(),
       ),
       new Project(
@@ -51,8 +51,8 @@ describe('ListProjects', () => {
         'Project 2',
         'Desc 2',
         ['Tech2'],
-        'url3',
-        'url4',
+        'https://github.com/example/two',
+        'https://two.example.com',
         new Date(),
       ),
     ];

@@ -8,12 +8,12 @@ import {
   Param,
   HttpCode,
   HttpStatus,
-  UploadedFile,
+  UploadedFiles,
   UseInterceptors,
   BadRequestException,
   UseGuards,
 } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import type { File as MulterFile } from 'multer';
 import { CreateProject } from '../application/create-project';
 import { ListProjects } from '../application/list-projects';
@@ -28,6 +28,8 @@ import { UserRole } from '../../auth/domain/entities/user';
 import { toProjectResponse } from './mappers/project-response.mapper';
 
 const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+type ProjectFiles = { videoFile?: MulterFile[]; imageFile?: MulterFile[] };
 
 @Controller('projects')
 export class ProjectsController {
@@ -53,7 +55,10 @@ export class ProjectsController {
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(UserRole.administrador)
   @UseInterceptors(
-    FileInterceptor('videoFile', {
+    FileFieldsInterceptor([
+      { name: 'videoFile', maxCount: 1 },
+      { name: 'imageFile', maxCount: 1 },
+    ], {
       limits: {
         fileSize: MAX_VIDEO_SIZE,
       },
@@ -62,13 +67,14 @@ export class ProjectsController {
   @HttpCode(HttpStatus.CREATED)
   async create(
     @Body() dto: CreateProjectDto,
-    @UploadedFile() videoFile?: MulterFile,
+    @UploadedFiles() files?: ProjectFiles,
   ) {
     return toProjectResponse(await this.createProject.execute({
       ...dto,
       localizedContent: dto.localizedContent as never,
       captions: dto.captions as never,
-      videoUrl: this.resolveVideoUrl(dto.videoUrl, videoFile),
+      videoUrl: this.resolveVideoUrl(dto.videoUrl, files?.videoFile?.[0]),
+      imageUrl: this.resolveImageUrl(dto.imageUrl, files?.imageFile?.[0]),
     }));
   }
 
@@ -76,7 +82,10 @@ export class ProjectsController {
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(UserRole.administrador)
   @UseInterceptors(
-    FileInterceptor('videoFile', {
+    FileFieldsInterceptor([
+      { name: 'videoFile', maxCount: 1 },
+      { name: 'imageFile', maxCount: 1 },
+    ], {
       limits: {
         fileSize: MAX_VIDEO_SIZE,
       },
@@ -85,14 +94,15 @@ export class ProjectsController {
   async update(
     @Param('id') id: string,
     @Body() dto: UpdateProjectDto,
-    @UploadedFile() videoFile?: MulterFile,
+    @UploadedFiles() files?: ProjectFiles,
   ) {
     return toProjectResponse(await this.updateProject.execute({
       id,
       ...dto,
       localizedContent: dto.localizedContent as never,
       captions: dto.captions as never,
-      videoUrl: this.resolveVideoUrl(dto.videoUrl, videoFile),
+      videoUrl: this.resolveVideoUrl(dto.videoUrl, files?.videoFile?.[0]),
+      imageUrl: this.resolveImageUrl(dto.imageUrl, files?.imageFile?.[0]),
     }));
   }
 
@@ -117,5 +127,19 @@ export class ProjectsController {
     }
 
     return videoUrl;
+  }
+
+  private resolveImageUrl(
+    imageUrl?: string,
+    imageFile?: MulterFile,
+  ): string | undefined {
+    if (!imageFile) return imageUrl;
+    if (!imageFile.mimetype.startsWith('image/')) {
+      throw new BadRequestException('Image file must be an image MIME type');
+    }
+    if (imageFile.size > MAX_IMAGE_SIZE) {
+      throw new BadRequestException('Image file must not exceed 8 MB');
+    }
+    return `data:${imageFile.mimetype};base64,${imageFile.buffer.toString('base64')}`;
   }
 }

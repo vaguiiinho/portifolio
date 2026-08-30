@@ -30,8 +30,9 @@ export default async function AboutPage() {
   const aboutPageContent = getAboutContent(locale)
 
   return (
-    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:about" showServices={hasServicesContent(config.servicesContent, locale)}>
+    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:about" showServices={hasServicesContent(config.servicesContent, locale)} contactContent={config.contactContent}>
       <RouteIntro
+        compact
         title={locale === "en" ? "About the work" : "Sobre o trabalho"}
         subtitle={aboutPageContent.subtitle}
         actions={
@@ -59,7 +60,7 @@ export default async function AboutPage() {
           </div>
         }
       />
-      <About siteName={config.siteName} showHeader={false} locale={locale} content={config.aboutBio} />
+      <About showHeader={false} locale={locale} content={config.aboutBio} />
     </PortfolioRouteShell>
   )
 }

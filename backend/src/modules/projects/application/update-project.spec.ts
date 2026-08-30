@@ -41,8 +41,8 @@ describe('UpdateProject', () => {
       'Old Title',
       'Old Desc',
       ['Old Tech'],
-      'old-github',
-      'old-live',
+      'https://github.com/example/old',
+      'https://old.example.com',
       new Date(),
       true,
     );
@@ -59,8 +59,8 @@ describe('UpdateProject', () => {
       'New Title',
       'New Desc',
       ['New Tech'],
-      'old-github',
-      'old-live',
+      'https://github.com/example/old',
+      'https://old.example.com',
       existingProject.createdAt,
       false,
     );
@@ -89,8 +89,8 @@ describe('UpdateProject', () => {
       'Title',
       'Desc',
       ['Tech'],
-      'github',
-      'live',
+      'https://github.com/example/project',
+      'https://example.com',
       new Date(),
       true,
     );
@@ -100,8 +100,8 @@ describe('UpdateProject', () => {
       'New Title',
       'Desc',
       ['Tech'],
-      'github',
-      'live',
+      'https://github.com/example/project',
+      'https://example.com',
       existingProject.createdAt,
       true,
     );
@@ -114,5 +114,26 @@ describe('UpdateProject', () => {
     expect(result.description).toBe('Desc');
     expect(result.techStack).toEqual(['Tech']);
     expect(result.featured).toBe(true);
+  });
+
+  it('should update and return the project cover image', async () => {
+    const existingProject = new Project(
+      '1',
+      'Title',
+      'Description',
+      ['Tech'],
+      '',
+      '',
+      new Date(),
+    );
+    const imageUrl = '/uploads/projects/new-cover.webp';
+
+    mockRepository.findById.mockResolvedValue(existingProject);
+    mockRepository.update.mockImplementation(async (project) => project);
+
+    const result = await service.execute({ id: '1', imageUrl });
+
+    expect(mockRepository.update).toHaveBeenCalledWith(existingProject);
+    expect(result.imageUrl).toBe(imageUrl);
   });
 });

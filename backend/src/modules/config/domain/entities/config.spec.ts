@@ -123,4 +123,25 @@ describe('Config', () => {
       }),
     ).toThrow('Config service CTA label must not be empty');
   });
+
+  it('should validate and expose editable direct contact channels', () => {
+    config.updateContactContent({
+      pt: {
+        title: 'Contato',
+        subtitle: 'Canais profissionais',
+        contactTitle: 'Informações de contato',
+        contactDescription: 'Escolha um canal.',
+        contactNote: 'Retorno em um dia útil.',
+        name: 'Vagner Silva',
+        phone: '+55 11 99999-9999',
+        whatsapp: '+55 11 99999-9999',
+        email: 'vaguiiinho5@gmail.com',
+        linkedin: 'https://linkedin.com/in/vagner-silv4',
+        github: 'https://github.com/vaguiiinho',
+      },
+    });
+
+    expect(config.contactContent.pt?.email).toBe('vaguiiinho5@gmail.com');
+    expect(config.contactContent.pt?.github).toBe('https://github.com/vaguiiinho');
+  });
 });

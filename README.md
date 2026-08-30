@@ -236,6 +236,17 @@ npm run dev
 
 ## Backend
 
+Suba somente o PostgreSQL local (o projeto Compose e o container possuem nomes
+próprios para não substituir os serviços de produção):
+
+```bash
+docker compose up -d
+```
+
+Por padrão o banco usa a porta `5432`. Se a produção também estiver ativa na
+mesma máquina, use `POSTGRES_PORT=5433 docker compose up -d` e ajuste a porta da
+`DATABASE_URL` do backend para `5433`.
+
 Entre no diretório:
 
 ```bash

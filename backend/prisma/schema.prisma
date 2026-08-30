@@ -23,6 +23,7 @@ model Project {
   githubUrl          String?  @db.VarChar(512)
   liveUrl            String?  @db.VarChar(512)
   videoUrl           String?  @db.Text
+  imageUrl           String?  @db.Text
   problemTitle       String?  @db.VarChar(255)
   problemDescription String?
   solutionTitle      String?  @db.VarChar(255)

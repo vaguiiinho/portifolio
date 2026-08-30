@@ -34,7 +34,7 @@ export default async function ServicesPage() {
   if (!hasServicesContent(config.servicesContent, locale)) notFound()
 
   return (
-    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:services">
+    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:services" contactContent={config.contactContent}>
       <RouteIntro
         title={servicesPageContent.title}
         subtitle={servicesPageContent.subtitle}

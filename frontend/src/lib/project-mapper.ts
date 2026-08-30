@@ -8,7 +8,7 @@ export function mapApiProjectToPortfolioProject(project: ApiProject, locale: Loc
     id: project.id,
     title: content?.title ?? project.title,
     description: content?.description ?? project.description,
-    image: content?.title ?? project.title,
+    imageUrl: project.imageUrl ?? undefined,
     techStack: project.techStack,
     liveUrl: project.liveUrl ?? undefined,
     githubUrl: project.githubUrl ?? undefined,

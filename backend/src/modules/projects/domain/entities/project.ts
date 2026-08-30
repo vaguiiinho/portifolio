@@ -1,3 +1,5 @@
+import { ProjectUrl, TechStack } from '../value-objects';
+
 export interface ProjectDetails {
   title?: string;
   description?: string;
@@ -5,6 +7,7 @@ export interface ProjectDetails {
   githubUrl?: string;
   liveUrl?: string;
   videoUrl?: string;
+  imageUrl?: string;
   problemTitle?: string;
   problemDescription?: string;
   solutionTitle?: string;
@@ -38,6 +41,7 @@ export class Project {
   private _githubUrl: string;
   private _liveUrl: string;
   private _videoUrl?: string;
+  private _imageUrl?: string;
   private _problemTitle?: string;
   private _problemDescription?: string;
   private _solutionTitle?: string;
@@ -67,6 +71,7 @@ export class Project {
     resultDescription?: string,
     localizedContent?: ProjectLocalizedContent,
     captions?: ProjectCaptions,
+    imageUrl?: string,
   ) {
     this._id = this.required(id, 'Project id');
     this._title = this.required(title, 'Project title');
@@ -77,6 +82,7 @@ export class Project {
     this._createdAt = createdAt;
     this._featured = featured;
     this._videoUrl = ProjectUrl.video(videoUrl);
+    this._imageUrl = ProjectUrl.image(imageUrl);
     this._problemTitle = problemTitle;
     this._problemDescription = problemDescription;
     this._solutionTitle = solutionTitle;
@@ -113,6 +119,10 @@ export class Project {
 
   get videoUrl(): string | undefined {
     return this._videoUrl;
+  }
+
+  get imageUrl(): string | undefined {
+    return this._imageUrl;
   }
 
   get problemTitle(): string | undefined {
@@ -174,6 +184,10 @@ export class Project {
     this._videoUrl = ProjectUrl.video(videoUrl);
   }
 
+  updateImageUrl(imageUrl?: string): void {
+    this._imageUrl = ProjectUrl.image(imageUrl);
+  }
+
   updateProblemTitle(problemTitle?: string): void {
     this._problemTitle = problemTitle;
   }
@@ -216,6 +230,7 @@ export class Project {
       this.updateGithubUrl(details.githubUrl);
     if (details.liveUrl !== undefined) this.updateLiveUrl(details.liveUrl);
     if (details.videoUrl !== undefined) this.updateVideoUrl(details.videoUrl);
+    if (details.imageUrl !== undefined) this.updateImageUrl(details.imageUrl);
     if (details.problemTitle !== undefined) {
       this.updateProblemTitle(details.problemTitle);
     }
@@ -248,6 +263,7 @@ export class Project {
       githubUrl: this.githubUrl,
       liveUrl: this.liveUrl,
       videoUrl: this.videoUrl,
+      imageUrl: this.imageUrl,
       problemTitle: this.problemTitle,
       problemDescription: this.problemDescription,
       solutionTitle: this.solutionTitle,
@@ -273,4 +289,3 @@ export class Project {
     return TechStack.create(techStack).toArray();
   }
 }
-import { ProjectUrl, TechStack } from '../value-objects';

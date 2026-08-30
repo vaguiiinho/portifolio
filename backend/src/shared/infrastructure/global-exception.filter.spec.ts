@@ -25,6 +25,7 @@ describe('GlobalExceptionFilter', () => {
     mockHost = {
       switchToHttp: jest.fn().mockReturnValue({
         getResponse: jest.fn().mockReturnValue(mockResponse),
+        getRequest: jest.fn().mockReturnValue({ requestId: 'test-request-id' }),
       }),
     };
   });
@@ -46,6 +47,7 @@ describe('GlobalExceptionFilter', () => {
       statusCode: HttpStatus.BAD_REQUEST,
       message: 'Test error',
       error: 'Bad Request',
+      requestId: 'test-request-id',
     });
   });
 
@@ -62,6 +64,7 @@ describe('GlobalExceptionFilter', () => {
       statusCode: HttpStatus.UNAUTHORIZED,
       message: 'Custom message',
       error: 'Custom Error',
+      requestId: 'test-request-id',
     });
   });
 
@@ -75,6 +78,7 @@ describe('GlobalExceptionFilter', () => {
       statusCode: 500,
       message: 'Internal server error',
       error: 'Internal Server Error',
+      requestId: 'test-request-id',
     });
   });
 
@@ -91,6 +95,7 @@ describe('GlobalExceptionFilter', () => {
       statusCode: HttpStatus.NOT_FOUND,
       message: 'Resource not found',
       error: 'Not Found',
+      requestId: 'test-request-id',
     });
   });
 
@@ -104,6 +109,7 @@ describe('GlobalExceptionFilter', () => {
       statusCode: 500,
       message: 'Internal server error',
       error: 'Internal Server Error',
+      requestId: 'test-request-id',
     });
   });
 });

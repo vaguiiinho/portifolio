@@ -78,12 +78,7 @@ export class Config {
   }
 
   get contactContent(): SiteContent['contactContent'] {
-    return this.cloneLocalized(this._contactContent, (content) => ({
-      ...content,
-      paths: content.paths.map((path) => ({ ...path })),
-      formLabels: { ...content.formLabels },
-      formPlaceholders: { ...content.formPlaceholders },
-    }));
+    return this.cloneLocalized(this._contactContent, (content) => ({ ...content }));
   }
 
   get updatedAt(): Date {
@@ -230,46 +225,40 @@ export class Config {
     content: SiteContent['contactContent'],
   ): SiteContent['contactContent'] {
     return this.normalizeLocalized(content, 'Config contact content', (value) => {
-      if (!value || typeof value !== 'object' || Array.isArray(value) || !Array.isArray(value.paths)) {
-        throw new Error('Config contact content must contain paths');
+      if (!value || typeof value !== 'object' || Array.isArray(value)) {
+        throw new Error('Config contact content must be an object');
       }
+
+      const legacy = value as ContactContent & Record<string, unknown>;
       return {
         title: this.required(value.title, 'Config contact title'),
         subtitle: this.required(value.subtitle, 'Config contact subtitle'),
         contactTitle: this.required(value.contactTitle, 'Config contact title'),
         contactDescription: this.required(value.contactDescription, 'Config contact description'),
         contactNote: this.required(value.contactNote, 'Config contact note'),
-        paths: value.paths.map((path) => ({
-          title: this.required(path.title, 'Config contact path title'),
-          description: this.required(path.description, 'Config contact path description'),
-          ctaLabel: this.required(path.ctaLabel, 'Config contact path CTA label'),
-          ctaHref: this.required(path.ctaHref, 'Config contact path CTA URL'),
-          secondaryLabel: this.required(path.secondaryLabel, 'Config contact path secondary label'),
-          secondaryHref: this.required(path.secondaryHref, 'Config contact path secondary URL'),
-        })),
-        formLabels: this.normalizeContactFields(value.formLabels, 'labels'),
-        formPlaceholders: this.normalizeContactFields(value.formPlaceholders, 'placeholders'),
-        submitButton: this.required(value.submitButton, 'Config contact submit button'),
-        submittingText: this.required(value.submittingText, 'Config contact submitting text'),
+        name: this.required(legacy.name ?? 'Vagner Silva', 'Config contact name'),
+        phone: this.required(legacy.phone ?? '+55 11 99999-9999', 'Config contact phone'),
+        whatsapp: this.required(legacy.whatsapp ?? '+55 11 99999-9999', 'Config contact WhatsApp'),
+        email: this.required(legacy.email ?? 'vaguiiinho5@gmail.com', 'Config contact email'),
+        linkedin: this.required(legacy.linkedin ?? 'https://www.linkedin.com/in/vagner-silv4/', 'Config contact LinkedIn'),
+        github: this.required(legacy.github ?? 'https://github.com/vaguiiinho', 'Config contact GitHub'),
       };
     });
   }
 
-  private normalizeContactFields(
-    value: ContactContent['formLabels'],
-    field: string,
-  ): ContactContent['formLabels'] {
-    return {
-      name: this.required(value?.name, `Config contact ${field} name`),
-      email: this.required(value?.email, `Config contact ${field} email`),
-      subject: this.required(value?.subject, `Config contact ${field} subject`),
-      message: this.required(value?.message, `Config contact ${field} message`),
-    };
-  }
-
   private defaultContactContent(): SiteContent['contactContent'] {
-    const fields = { name: 'Name', email: 'Email', subject: 'Subject', message: 'Message' };
-    return { pt: { title: 'Contato', subtitle: 'Entre em contato.', contactTitle: 'Canais', contactDescription: 'Escolha um canal.', contactNote: 'Envie sua mensagem.', paths: [], formLabels: fields, formPlaceholders: fields, submitButton: 'Enviar', submittingText: 'Enviando' } };
+    const channels = {
+      name: 'Vagner Silva',
+      phone: '+55 11 99999-9999',
+      whatsapp: '+55 11 99999-9999',
+      email: 'vaguiiinho5@gmail.com',
+      linkedin: 'https://www.linkedin.com/in/vagner-silv4/',
+      github: 'https://github.com/vaguiiinho',
+    };
+    return {
+      pt: { title: 'Contato', subtitle: 'Canais diretos para oportunidades e projetos.', contactTitle: 'Informações de contato', contactDescription: 'Escolha o canal mais conveniente.', contactNote: 'Normalmente respondo em até um dia útil.', ...channels },
+      en: { title: 'Contact', subtitle: 'Direct channels for opportunities and projects.', contactTitle: 'Contact information', contactDescription: 'Choose the most convenient channel.', contactNote: 'I usually reply within one business day.', ...channels },
+    };
   }
 
   private normalizeLocalized<T>(

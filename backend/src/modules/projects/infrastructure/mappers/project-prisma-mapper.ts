@@ -21,6 +21,7 @@ export class ProjectPrismaMapper {
       project.resultDescription ?? undefined,
       (project as PrismaProject & { localizedContent?: ProjectLocalizedContent }).localizedContent,
       (project as PrismaProject & { captions?: ProjectCaptions }).captions,
+      project.imageUrl ?? undefined,
     );
   }
 
@@ -33,6 +34,7 @@ export class ProjectPrismaMapper {
       githubUrl: project.githubUrl || null,
       liveUrl: project.liveUrl || null,
       videoUrl: project.videoUrl || null,
+      imageUrl: project.imageUrl || null,
       problemTitle: project.problemTitle || null,
       problemDescription: project.problemDescription || null,
       solutionTitle: project.solutionTitle || null,

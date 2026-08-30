@@ -32,7 +32,7 @@ export default async function AdminPage() {
   const [stats, projects] = await Promise.all([fetchStats(), fetchProjects()])
 
   return (
-    <PortfolioRouteShell siteName={siteConfig.siteName} locale={locale} pageMetricKey="page:admin">
+    <PortfolioRouteShell siteName={siteConfig.siteName} locale={locale} pageMetricKey="page:admin" contactContent={siteConfig.contactContent}>
       <RouteIntro
         eyebrow={
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs font-medium text-muted-foreground">

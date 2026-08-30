@@ -109,6 +109,14 @@ export class UpdateProjectDto {
   videoUrl?: string;
 
   @IsOptional()
+  @Transform(({ value }) => emptyToUndefined(value))
+  @IsString({ message: 'Image URL must be a string' })
+  @Matches(/^(https?:\/\/|data:image\/|\/uploads\/)/, {
+    message: 'Image URL must be a valid URL, upload path, or image data URI',
+  })
+  imageUrl?: string;
+
+  @IsOptional()
   @Transform(({ value }) => normalizeText(value))
   @IsString({ message: 'Problem title must be a string' })
   problemTitle?: string;

@@ -30,7 +30,7 @@ export default async function ProjectsPage() {
   const projectsPageContent = getProjectsContent(locale)
 
   return (
-    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:projects" showServices={hasServicesContent(config.servicesContent, locale)}>
+    <PortfolioRouteShell siteName={config.siteName} locale={locale} pageMetricKey="page:projects" showServices={hasServicesContent(config.servicesContent, locale)} contactContent={config.contactContent}>
       <RouteIntro
         title={projectsPageContent.title}
         subtitle={projectsPageContent.subtitle}
