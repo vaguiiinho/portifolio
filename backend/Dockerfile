@@ -1,20 +1,28 @@
 FROM node:22-alpine AS base
 WORKDIR /app
 
-FROM base AS build
+FROM base AS dependencies
 COPY package.json package-lock.json ./
 RUN npm ci
+
+FROM dependencies AS build
 COPY . .
 RUN npm run build
+
+FROM base AS production-dependencies
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
 
 FROM node:22-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=build /app/node_modules /app/node_modules
-COPY --from=build /app/package.json /app/./package.json
-COPY --from=build /app/dist /app/./dist
-COPY --from=build /app/prisma /app/./prisma
-COPY --from=build /app/prisma.config.ts /app/./prisma.config.ts
-COPY --from=build /app/healthcheck.js /app/./healthcheck.js
+COPY --chown=node:node --from=production-dependencies /app/node_modules ./node_modules
+COPY --chown=node:node --from=build /app/package.json ./package.json
+COPY --chown=node:node --from=build /app/dist ./dist
+COPY --chown=node:node --from=build /app/prisma ./prisma
+COPY --chown=node:node --from=build /app/prisma.config.ts ./prisma.config.ts
+COPY --chown=node:node --from=build /app/healthcheck.js ./healthcheck.js
+RUN mkdir -p /app/uploads && chown node:node /app/uploads
+USER node
 EXPOSE 3001
 CMD ["sh", "-c", "npx prisma migrate deploy && npx prisma db seed && (node dist/main.js || node dist/src/main.js)"]

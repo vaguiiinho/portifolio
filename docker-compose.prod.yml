@@ -39,7 +39,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: vaguiiinho/portfolio-api:1.0.1
+    image: vaguiiinho/portfolio-api:1.0.2
     container_name: api
     restart: unless-stopped
     depends_on:
