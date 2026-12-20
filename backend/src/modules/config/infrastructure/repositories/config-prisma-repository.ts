@@ -3,7 +3,6 @@ import { Config as PrismaConfig } from '../../../../generated/prisma/client';
 import { PrismaService } from '../../../../shared/infrastructure/prisma.service';
 import { Config } from '../../domain/entities/config';
 import type {
-  Locale,
   LocalizedContent,
   ServicesContent,
   SiteContent,
@@ -40,25 +39,41 @@ const DEFAULT_CONFIG = {
           title: 'Landing pages e portfólios',
           description:
             'Sites rápidos, escaneáveis e orientados a CTA para gerar conversa e apresentar credibilidade em poucos segundos.',
-          deliverables: ['Hero com CTA forte', 'Seções de prova social', 'SEO básico e compartilhamento'],
+          deliverables: [
+            'Hero com CTA forte',
+            'Seções de prova social',
+            'SEO básico e compartilhamento',
+          ],
         },
         {
           title: 'Dashboards e backoffices',
           description:
             'Interfaces para operação interna com foco em organização de dados, desempenho e leitura simples para times em rotina.',
-          deliverables: ['Fluxos administrativos', 'Painéis analíticos', 'Controle de permissões'],
+          deliverables: [
+            'Fluxos administrativos',
+            'Painéis analíticos',
+            'Controle de permissões',
+          ],
         },
         {
           title: 'APIs e integrações',
           description:
             'Backends com arquitetura limpa, validação e persistência estruturada para conectar sistemas sem acoplamento desnecessário.',
-          deliverables: ['NestJS + Prisma', 'Regras de negócio isoladas', 'Integrações com serviços externos'],
+          deliverables: [
+            'NestJS + Prisma',
+            'Regras de negócio isoladas',
+            'Integrações com serviços externos',
+          ],
         },
         {
           title: 'Evolução e manutenção',
           description:
             'Ajustes contínuos para manter o produto confiável, rápido e alinhado com novas demandas de negócio ou contratação.',
-          deliverables: ['Correções e melhorias', 'Refatoração orientada a valor', 'Apoio em decisão técnica'],
+          deliverables: [
+            'Correções e melhorias',
+            'Refatoração orientada a valor',
+            'Apoio em decisão técnica',
+          ],
         },
       ],
     },
@@ -72,25 +87,41 @@ const DEFAULT_CONFIG = {
           title: 'Landing pages and portfolios',
           description:
             'Fast, scannable sites built around a strong CTA to generate conversation and present credibility in seconds.',
-          deliverables: ['Strong hero CTA', 'Social proof sections', 'Basic SEO and sharing'],
+          deliverables: [
+            'Strong hero CTA',
+            'Social proof sections',
+            'Basic SEO and sharing',
+          ],
         },
         {
           title: 'Dashboards and backoffices',
           description:
             'Operational interfaces focused on data organization, performance and a simple reading flow for daily work.',
-          deliverables: ['Admin flows', 'Analytics panels', 'Permission control'],
+          deliverables: [
+            'Admin flows',
+            'Analytics panels',
+            'Permission control',
+          ],
         },
         {
           title: 'APIs and integrations',
           description:
             'Backends with clean architecture, validation and structured persistence to connect systems without unnecessary coupling.',
-          deliverables: ['NestJS + Prisma', 'Isolated business rules', 'External service integrations'],
+          deliverables: [
+            'NestJS + Prisma',
+            'Isolated business rules',
+            'External service integrations',
+          ],
         },
         {
           title: 'Evolution and maintenance',
           description:
             'Continuous improvements to keep the product reliable, fast and aligned with new business or hiring demands.',
-          deliverables: ['Fixes and improvements', 'Value-driven refactoring', 'Technical decision support'],
+          deliverables: [
+            'Fixes and improvements',
+            'Value-driven refactoring',
+            'Technical decision support',
+          ],
         },
       ],
     },
@@ -165,19 +196,37 @@ const DEFAULT_CONFIG = {
   } satisfies SiteContent['testimonialsContent'],
   contactContent: {
     pt: {
-      title: 'Contato', subtitle: 'Canais diretos para oportunidades, projetos e conversas profissionais.', contactTitle: 'Informações de contato', contactDescription: 'Escolha o canal mais conveniente. WhatsApp e e-mail são as opções mais rápidas.', contactNote: 'Normalmente respondo em até um dia útil.',
-      name: 'Vagner Silva', phone: '+55 11 99999-9999', whatsapp: '+55 11 99999-9999', email: 'vaguiiinho5@gmail.com', linkedin: 'https://www.linkedin.com/in/vagner-silv4/', github: 'https://github.com/vaguiiinho',
+      title: 'Contato',
+      subtitle:
+        'Canais diretos para oportunidades, projetos e conversas profissionais.',
+      contactTitle: 'Informações de contato',
+      contactDescription:
+        'Escolha o canal mais conveniente. WhatsApp e e-mail são as opções mais rápidas.',
+      contactNote: 'Normalmente respondo em até um dia útil.',
+      name: 'Vagner Silva',
+      phone: '+55 11 99999-9999',
+      whatsapp: '+55 11 99999-9999',
+      email: 'vaguiiinho5@gmail.com',
+      linkedin: 'https://www.linkedin.com/in/vagner-silv4/',
+      github: 'https://github.com/vaguiiinho',
     },
     en: {
-      title: 'Contact', subtitle: 'Direct channels for opportunities, projects and professional conversations.', contactTitle: 'Contact information', contactDescription: 'Choose the most convenient channel. WhatsApp and email are the fastest options.', contactNote: 'I usually reply within one business day.',
-      name: 'Vagner Silva', phone: '+55 11 99999-9999', whatsapp: '+55 11 99999-9999', email: 'vaguiiinho5@gmail.com', linkedin: 'https://www.linkedin.com/in/vagner-silv4/', github: 'https://github.com/vaguiiinho',
+      title: 'Contact',
+      subtitle:
+        'Direct channels for opportunities, projects and professional conversations.',
+      contactTitle: 'Contact information',
+      contactDescription:
+        'Choose the most convenient channel. WhatsApp and email are the fastest options.',
+      contactNote: 'I usually reply within one business day.',
+      name: 'Vagner Silva',
+      phone: '+55 11 99999-9999',
+      whatsapp: '+55 11 99999-9999',
+      email: 'vaguiiinho5@gmail.com',
+      linkedin: 'https://www.linkedin.com/in/vagner-silv4/',
+      github: 'https://github.com/vaguiiinho',
     },
   } satisfies SiteContent['contactContent'],
 };
-
-function isLocale(value: unknown): value is Locale {
-  return value === 'pt' || value === 'en';
-}
 
 function cloneStringArray(value: string[]): string[] {
   return [...value];
@@ -196,7 +245,9 @@ function cloneServicesContent(value: ServicesContent): ServicesContent {
   };
 }
 
-function cloneTestimonialsContent(value: TestimonialsContent): TestimonialsContent {
+function cloneTestimonialsContent(
+  value: TestimonialsContent,
+): TestimonialsContent {
   return {
     cards: value.cards.map((card) => ({
       quote: card.quote,
@@ -227,8 +278,16 @@ function normalizeLocalizedValue<T>(
     const candidate = value as LocalizedContent<T>;
 
     return {
-      pt: candidate.pt ? clone(candidate.pt) : fallback.pt ? clone(fallback.pt) : undefined,
-      en: candidate.en ? clone(candidate.en) : fallback.en ? clone(fallback.en) : undefined,
+      pt: candidate.pt
+        ? clone(candidate.pt)
+        : fallback.pt
+          ? clone(fallback.pt)
+          : undefined,
+      en: candidate.en
+        ? clone(candidate.en)
+        : fallback.en
+          ? clone(fallback.en)
+          : undefined,
     };
   }
 
@@ -257,8 +316,16 @@ function normalizeConfig(raw: PrismaConfig): Config {
     prismaConfig.id,
     prismaConfig.siteName,
     prismaConfig.description,
-    normalizeLocalizedValue(prismaConfig.aboutBio, DEFAULT_CONFIG.aboutBio, cloneStringArray),
-    normalizeLocalizedValue(prismaConfig.servicesContent, DEFAULT_CONFIG.servicesContent, cloneServicesContent),
+    normalizeLocalizedValue(
+      prismaConfig.aboutBio,
+      DEFAULT_CONFIG.aboutBio,
+      cloneStringArray,
+    ),
+    normalizeLocalizedValue(
+      prismaConfig.servicesContent,
+      DEFAULT_CONFIG.servicesContent,
+      cloneServicesContent,
+    ),
     normalizeLocalizedValue(
       prismaConfig.testimonialsContent,
       DEFAULT_CONFIG.testimonialsContent,

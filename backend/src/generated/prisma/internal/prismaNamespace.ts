@@ -825,6 +825,7 @@ export const ProjectScalarFieldEnum = {
   githubUrl: 'githubUrl',
   liveUrl: 'liveUrl',
   videoUrl: 'videoUrl',
+  imageUrl: 'imageUrl',
   problemTitle: 'problemTitle',
   problemDescription: 'problemDescription',
   solutionTitle: 'solutionTitle',
@@ -854,7 +855,6 @@ export type ContactScalarFieldEnum = (typeof ContactScalarFieldEnum)[keyof typeo
 
 export const StatsScalarFieldEnum = {
   id: 'id',
-  projectsCount: 'projectsCount',
   visitors: 'visitors',
   events: 'events',
   updatedAt: 'updatedAt'

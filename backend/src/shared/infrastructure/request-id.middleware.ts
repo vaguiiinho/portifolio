@@ -10,7 +10,17 @@ export class RequestIdMiddleware implements NestMiddleware {
     request.requestId = requestId;
     response.setHeader('x-request-id', requestId);
     const startedAt = Date.now();
-    response.on('finish', () => this.logger.log(JSON.stringify({ requestId, method: request.method, path: request.originalUrl, statusCode: response.statusCode, durationMs: Date.now() - startedAt })));
+    response.on('finish', () =>
+      this.logger.log(
+        JSON.stringify({
+          requestId,
+          method: request.method,
+          path: request.originalUrl,
+          statusCode: response.statusCode,
+          durationMs: Date.now() - startedAt,
+        }),
+      ),
+    );
     next();
   }
 }

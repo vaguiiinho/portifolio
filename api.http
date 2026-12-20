@@ -53,6 +53,16 @@ PUT {{baseUrl}}/stats
 Content-Type: application/json
 
 {
-  "projectsCount": 8,
   "visitors": 1200
+}
+
+### Register a visit (public, rate limited)
+POST {{baseUrl}}/stats/visits
+
+### Track an event (public, rate limited)
+POST {{baseUrl}}/stats/events
+Content-Type: application/json
+
+{
+  "key": "cta:hero-contact"
 }

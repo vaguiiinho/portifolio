@@ -1,4 +1,4 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { AuthGuard } from './auth.guard';
 import type { ITokenService } from '../../domain/services/i-token-service';
 
@@ -15,12 +15,12 @@ describe('AuthGuard', () => {
       }),
     };
     const guard = new AuthGuard(tokenService);
-    const request = {
+    const request: { headers: { authorization: string }; user?: unknown } = {
       headers: { authorization: 'Bearer valid-token' },
     };
     const context = {
       switchToHttp: () => ({ getRequest: () => request }),
-    } as any;
+    } as unknown as ExecutionContext;
 
     expect(guard.canActivate(context)).toBe(true);
     expect(tokenService.verify).toHaveBeenCalledWith('valid-token');
@@ -41,7 +41,7 @@ describe('AuthGuard', () => {
     const guard = new AuthGuard(tokenService);
     const context = {
       switchToHttp: () => ({ getRequest: () => ({ headers: {} }) }),
-    } as any;
+    } as unknown as ExecutionContext;
 
     expect(() => guard.canActivate(context)).toThrow(UnauthorizedException);
   });

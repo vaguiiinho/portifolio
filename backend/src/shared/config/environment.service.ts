@@ -58,9 +58,7 @@ export class EnvironmentService {
       return value;
     }
 
-    throw new Error(
-      'AUTH_COOKIE_SAME_SITE must be one of: lax, strict, none',
-    );
+    throw new Error('AUTH_COOKIE_SAME_SITE must be one of: lax, strict, none');
   }
 
   get authCookieDomain(): string | undefined {

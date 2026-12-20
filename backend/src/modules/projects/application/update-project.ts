@@ -1,8 +1,10 @@
-import { Injectable, Inject } from '@nestjs/common';
+import { NotFoundError } from '../../../shared/domain/errors';
 import type { IProjectRepository } from '../domain/repositories/i-project-repository';
-import { PROJECT_REPOSITORY } from '../../../shared/domain/tokens';
 import { ProjectResult, toProjectResult } from './project-result';
-import type { ProjectCaptions, ProjectLocalizedContent } from '../domain/entities/project';
+import type {
+  ProjectCaptions,
+  ProjectLocalizedContent,
+} from '../domain/entities/project';
 
 export interface UpdateProjectInput {
   id: string;
@@ -24,20 +26,20 @@ export interface UpdateProjectInput {
   featured?: boolean;
 }
 
-@Injectable()
-export class UpdateProject {
-  constructor(
-    @Inject(PROJECT_REPOSITORY)
-    private readonly projectRepository: IProjectRepository,
-  ) {}
+export type UpdateProjectOutput = ProjectResult;
 
-  async execute(input: UpdateProjectInput): Promise<ProjectResult> {
+export class UpdateProject {
+  constructor(private readonly projectRepository: IProjectRepository) {}
+
+  async execute(input: UpdateProjectInput): Promise<UpdateProjectOutput> {
     const existingProject = await this.projectRepository.findById(input.id);
     if (!existingProject) {
-      throw new Error('Project not found');
+      throw new NotFoundError('Project not found');
     }
 
     existingProject.updateDetails(input);
-    return toProjectResult(await this.projectRepository.update(existingProject));
+    return toProjectResult(
+      await this.projectRepository.update(existingProject),
+    );
   }
 }

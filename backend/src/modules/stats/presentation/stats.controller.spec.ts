@@ -1,92 +1,67 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { StatsController } from './stats.controller';
-import { GetStats } from '../application/get-stats';
-import { UpdateStats } from '../application/update-stats';
-import { TrackStatsEvent } from '../application/track-stats-event';
-import { Stats } from '../domain/entities/stats';
-import { AuthGuard } from '../../auth/presentation/guards/auth.guard';
-import { RolesGuard } from '../../auth/presentation/guards/roles.guard';
-import { Reflector } from '@nestjs/core';
-import { TOKEN_SERVICE } from '../../../shared/domain/tokens';
+import type { GetStats } from '../application/get-stats';
+import type { UpdateStats } from '../application/update-stats';
+import type { TrackStatsEvent } from '../application/track-stats-event';
+import type { RegisterVisit } from '../application/register-visit';
+import type { StatsOutput } from '../application/stats-output';
 
 describe('StatsController', () => {
-  let controller: StatsController;
-  let mockGetStats: jest.Mocked<GetStats>;
-  let mockUpdateStats: jest.Mocked<UpdateStats>;
-  let mockTrackStatsEvent: jest.Mocked<TrackStatsEvent>;
+  const output: StatsOutput = {
+    id: '1',
+    projectsCount: 3,
+    visitors: 100,
+    events: { 'page:home': 1 },
+    updatedAt: '2026-01-01T00:00:00.000Z',
+  };
 
-  beforeEach(async () => {
-    const mockGet = { execute: jest.fn() };
-    const mockUpdate = { execute: jest.fn() };
-    const mockTrack = { execute: jest.fn() };
-    const mockTokenService = {
-      sign: jest.fn(),
-      verify: jest.fn(),
-    };
-    const mockReflector = {
-      getAllAndOverride: jest.fn(),
-    };
+  const getStats = { execute: jest.fn() };
+  const updateStats = { execute: jest.fn() };
+  const trackStatsEvent = { execute: jest.fn() };
+  const registerVisit = { execute: jest.fn() };
 
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [StatsController],
-      providers: [
-        { provide: GetStats, useValue: mockGet },
-        { provide: UpdateStats, useValue: mockUpdate },
-        { provide: TrackStatsEvent, useValue: mockTrack },
-        { provide: TOKEN_SERVICE, useValue: mockTokenService },
-        { provide: Reflector, useValue: mockReflector },
-        AuthGuard,
-        RolesGuard,
-      ],
-    }).compile();
+  const controller = new StatsController(
+    getStats as unknown as GetStats,
+    updateStats as unknown as UpdateStats,
+    trackStatsEvent as unknown as TrackStatsEvent,
+    registerVisit as unknown as RegisterVisit,
+  );
 
-    controller = module.get<StatsController>(StatsController);
-    mockGetStats = module.get(GetStats);
-    mockUpdateStats = module.get(UpdateStats);
-    mockTrackStatsEvent = module.get(TrackStatsEvent);
+  beforeEach(() => jest.clearAllMocks());
+
+  it('returns stats with a copy of the events', async () => {
+    getStats.execute.mockResolvedValue(output);
+
+    const result = await controller.get();
+
+    expect(result).toEqual(output);
+    expect(result.events).not.toBe(output.events);
   });
 
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
+  it('delegates administrative updates', async () => {
+    updateStats.execute.mockResolvedValue({ ...output, visitors: 200 });
+
+    const result = await controller.update({ visitors: 200 });
+
+    expect(updateStats.execute).toHaveBeenCalledWith({ visitors: 200 });
+    expect(result.visitors).toBe(200);
   });
 
-  describe('get', () => {
-    it('should return stats', async () => {
-      const mockStats = new Stats('1', 5, 100, new Date());
-      mockGetStats.execute.mockResolvedValue(mockStats.toJSON());
+  it('tracks events without returning the stats payload', async () => {
+    trackStatsEvent.execute.mockResolvedValue(undefined);
 
-      const result = await controller.get();
-
-      expect(mockGetStats.execute).toHaveBeenCalled();
-      expect(result).toEqual(mockStats.toJSON());
+    await expect(
+      controller.trackEvent({ key: 'cta:contact', increment: 2 }),
+    ).resolves.toBeUndefined();
+    expect(trackStatsEvent.execute).toHaveBeenCalledWith({
+      key: 'cta:contact',
+      increment: 2,
     });
   });
 
-  describe('update', () => {
-    it('should update stats', async () => {
-      const dto = { projectsCount: 10, visitors: 200 };
-      const mockStats = new Stats('1', 10, 200, new Date());
-      mockUpdateStats.execute.mockResolvedValue(mockStats.toJSON());
+  it('registers visits', async () => {
+    registerVisit.execute.mockResolvedValue(undefined);
 
-      const result = await controller.update(dto);
-
-      expect(mockUpdateStats.execute).toHaveBeenCalledWith(dto);
-      expect(result).toEqual(mockStats.toJSON());
-    });
-  });
-
-  describe('trackEvent', () => {
-    it('should track event', async () => {
-      const dto = { key: 'cta:contact', increment: 2 };
-      const mockStats = new Stats('1', 5, 100, new Date(), {
-        'cta:contact': 2,
-      });
-      mockTrackStatsEvent.execute.mockResolvedValue(mockStats.toJSON());
-
-      const result = await controller.trackEvent(dto);
-
-      expect(mockTrackStatsEvent.execute).toHaveBeenCalledWith(dto);
-      expect(result).toEqual(mockStats.toJSON());
-    });
+    await expect(controller.visit()).resolves.toBeUndefined();
+    expect(registerVisit.execute).toHaveBeenCalledTimes(1);
   });
 });

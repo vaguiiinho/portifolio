@@ -1,6 +1,4 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { ListProjects } from './list-projects';
-import { PROJECT_REPOSITORY } from '../../../shared/domain/tokens';
 import { Project } from '../domain/entities/project';
 import { IProjectRepository } from '../domain/repositories/i-project-repository';
 
@@ -8,7 +6,7 @@ describe('ListProjects', () => {
   let service: ListProjects;
   let mockRepository: jest.Mocked<IProjectRepository>;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     const mockRepo = {
       findAll: jest.fn(),
       findById: jest.fn(),
@@ -17,18 +15,8 @@ describe('ListProjects', () => {
       delete: jest.fn(),
     };
 
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        ListProjects,
-        {
-          provide: PROJECT_REPOSITORY,
-          useValue: mockRepo,
-        },
-      ],
-    }).compile();
-
-    service = module.get<ListProjects>(ListProjects);
-    mockRepository = module.get(PROJECT_REPOSITORY);
+    service = new ListProjects(mockRepo);
+    mockRepository = mockRepo;
   });
 
   it('should be defined', () => {

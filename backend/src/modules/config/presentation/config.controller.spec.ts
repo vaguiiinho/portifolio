@@ -49,10 +49,23 @@ describe('ConfigController', () => {
       'Description',
       { pt: ['Descrição em português'], en: ['Description in English'] },
       {
-        pt: { ctaTitle: 'Need scope?', ctaDescription: 'Need scope?', ctaLabel: 'Quote', cards: [] },
-        en: { ctaTitle: 'Need scope?', ctaDescription: 'Need scope?', ctaLabel: 'Quote', cards: [] },
+        pt: {
+          ctaTitle: 'Need scope?',
+          ctaDescription: 'Need scope?',
+          ctaLabel: 'Quote',
+          cards: [],
+        },
+        en: {
+          ctaTitle: 'Need scope?',
+          ctaDescription: 'Need scope?',
+          ctaLabel: 'Quote',
+          cards: [],
+        },
       },
-      { pt: { cards: [], trustPoints: [] }, en: { cards: [], trustPoints: [] } },
+      {
+        pt: { cards: [], trustPoints: [] },
+        en: { cards: [], trustPoints: [] },
+      },
       new Date('2026-06-28T00:00:00.000Z'),
     );
     mockGetConfig.execute.mockResolvedValue(mockConfig.toJSON());
@@ -62,13 +75,29 @@ describe('ConfigController', () => {
   });
 
   it('should update config', async () => {
-    const dto: Omit<SiteContent, 'contactContent'> & { siteName?: string; description?: string } = {
+    const dto: Omit<SiteContent, 'contactContent'> & {
+      siteName?: string;
+      description?: string;
+    } = {
       aboutBio: { pt: ['Novo bio'], en: ['New bio'] },
       servicesContent: {
-        pt: { ctaTitle: 'Need scope?', ctaDescription: 'Need scope?', ctaLabel: 'Quote', cards: [] },
-        en: { ctaTitle: 'Need scope?', ctaDescription: 'Need scope?', ctaLabel: 'Quote', cards: [] },
+        pt: {
+          ctaTitle: 'Need scope?',
+          ctaDescription: 'Need scope?',
+          ctaLabel: 'Quote',
+          cards: [],
+        },
+        en: {
+          ctaTitle: 'Need scope?',
+          ctaDescription: 'Need scope?',
+          ctaLabel: 'Quote',
+          cards: [],
+        },
       },
-      testimonialsContent: { pt: { cards: [], trustPoints: [] }, en: { cards: [], trustPoints: [] } },
+      testimonialsContent: {
+        pt: { cards: [], trustPoints: [] },
+        en: { cards: [], trustPoints: [] },
+      },
       siteName: 'New site',
     };
     const mockConfig = new Config(
@@ -77,10 +106,23 @@ describe('ConfigController', () => {
       'Description',
       { pt: ['Novo bio'], en: ['New bio'] },
       {
-        pt: { ctaTitle: 'Need scope?', ctaDescription: 'Need scope?', ctaLabel: 'Quote', cards: [] },
-        en: { ctaTitle: 'Need scope?', ctaDescription: 'Need scope?', ctaLabel: 'Quote', cards: [] },
+        pt: {
+          ctaTitle: 'Need scope?',
+          ctaDescription: 'Need scope?',
+          ctaLabel: 'Quote',
+          cards: [],
+        },
+        en: {
+          ctaTitle: 'Need scope?',
+          ctaDescription: 'Need scope?',
+          ctaLabel: 'Quote',
+          cards: [],
+        },
       },
-      { pt: { cards: [], trustPoints: [] }, en: { cards: [], trustPoints: [] } },
+      {
+        pt: { cards: [], trustPoints: [] },
+        en: { cards: [], trustPoints: [] },
+      },
       new Date('2026-06-28T00:00:00.000Z'),
     );
     mockUpdateConfig.execute.mockResolvedValue(mockConfig.toJSON());

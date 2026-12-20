@@ -24,7 +24,8 @@ export class ProjectUrl {
   private static httpUrl(value: string, field: string): string {
     try {
       const url = new URL(value);
-      if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new Error();
+      if (url.protocol !== 'http:' && url.protocol !== 'https:')
+        throw new Error();
       return value;
     } catch {
       throw new Error(`${field} must be a valid HTTP(S) URL`);

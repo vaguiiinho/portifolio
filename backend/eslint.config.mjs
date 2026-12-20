@@ -25,10 +25,23 @@ export default tseslint.config(
     },
   },
   {
+    files: ['**/*.spec.ts', 'test/**/*.ts'],
+    rules: {
+      // jest.Mocked<T> members are jest.fn() instances; asserting on them
+      // (`expect(repo.create).toHaveBeenCalled()`) is not an unbound call.
+      '@typescript-eslint/unbound-method': 'off',
+    },
+  },
+  {
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        // Allows `const { id: _id, ...data } = obj` to omit properties.
+        { ignoreRestSiblings: true, varsIgnorePattern: '^_' },
+      ],
       "prettier/prettier": ["error", { endOfLine: "auto" }],
     },
   },

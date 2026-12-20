@@ -1,29 +1,26 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PlainPassword } from '../domain/value-objects';
 import type { IUserRepository } from '../domain/repositories/i-user-repository';
 import type { IPasswordHasher } from '../domain/services/i-password-hasher';
 import type { ITokenService } from '../domain/services/i-token-service';
+import { UnauthorizedError } from '../../../shared/domain/errors';
 import { toUserResult, UserResult } from './user-result';
-import { PASSWORD_HASHER, TOKEN_SERVICE, USER_REPOSITORY } from '../../../shared/domain/tokens';
 
 export interface LoginInput {
   email: string;
   password: string;
 }
 
+export type LoginOutput = LoginResult;
+
 export interface LoginResult {
   accessToken: string;
   user: UserResult;
 }
 
-@Injectable()
 export class Login {
   constructor(
-    @Inject(USER_REPOSITORY)
     private readonly userRepository: IUserRepository,
-    @Inject(PASSWORD_HASHER)
     private readonly passwordHasher: IPasswordHasher,
-    @Inject(TOKEN_SERVICE)
     private readonly tokenService: ITokenService,
   ) {}
 
@@ -31,7 +28,7 @@ export class Login {
     const user = await this.userRepository.findByEmail(input.email);
 
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedError('Invalid credentials');
     }
 
     const password = PlainPassword.create(input.password).toString();
@@ -41,7 +38,7 @@ export class Login {
     );
 
     if (!passwordMatches) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedError('Invalid credentials');
     }
 
     const accessToken = this.tokenService.sign({

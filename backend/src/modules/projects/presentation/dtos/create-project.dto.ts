@@ -64,9 +64,15 @@ function parseBoolean(value: unknown): boolean | undefined {
 
 function parseObject(value: unknown): Record<string, unknown> | undefined {
   if (typeof value === 'string') {
-    try { return JSON.parse(value) as Record<string, unknown>; } catch { return undefined; }
+    try {
+      return JSON.parse(value) as Record<string, unknown>;
+    } catch {
+      return undefined;
+    }
   }
-  return value && typeof value === 'object' ? value as Record<string, unknown> : undefined;
+  return value && typeof value === 'object'
+    ? (value as Record<string, unknown>)
+    : undefined;
 }
 
 export class CreateProjectDto {

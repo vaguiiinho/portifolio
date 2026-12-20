@@ -1,4 +1,8 @@
-import { Project, type ProjectCaptions, type ProjectLocalizedContent } from '../domain/entities/project';
+import {
+  Project,
+  type ProjectCaptions,
+  type ProjectLocalizedContent,
+} from '../domain/entities/project';
 
 export interface ProjectResult {
   id: string;

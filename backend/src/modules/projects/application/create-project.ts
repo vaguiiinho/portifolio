@@ -1,9 +1,10 @@
-import { Injectable, Inject } from '@nestjs/common';
 import { Project } from '../domain/entities/project';
-import type { ProjectCaptions, ProjectLocalizedContent } from '../domain/entities/project';
+import type {
+  ProjectCaptions,
+  ProjectLocalizedContent,
+} from '../domain/entities/project';
 import type { IProjectRepository } from '../domain/repositories/i-project-repository';
 import type { IIdGenerator } from '../../../shared/domain/services/i-id-generator';
-import { ID_GENERATOR, PROJECT_REPOSITORY } from '../../../shared/domain/tokens';
 import { ProjectResult, toProjectResult } from './project-result';
 
 export interface CreateProjectInput {
@@ -25,15 +26,15 @@ export interface CreateProjectInput {
   featured?: boolean;
 }
 
-@Injectable()
+export type CreateProjectOutput = ProjectResult;
+
 export class CreateProject {
   constructor(
-    @Inject(PROJECT_REPOSITORY)
     private readonly projectRepository: IProjectRepository,
-    @Inject(ID_GENERATOR) private readonly idGenerator: IIdGenerator,
+    private readonly idGenerator: IIdGenerator,
   ) {}
 
-  async execute(input: CreateProjectInput): Promise<ProjectResult> {
+  async execute(input: CreateProjectInput): Promise<CreateProjectOutput> {
     const id = this.idGenerator.generate();
     const createdAt = new Date();
 

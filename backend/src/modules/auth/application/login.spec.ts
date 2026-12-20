@@ -1,7 +1,5 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { UnauthorizedException } from '@nestjs/common';
+import { UnauthorizedError } from '../../../shared/domain/errors';
 import { Login } from './login';
-import { PASSWORD_HASHER, TOKEN_SERVICE, USER_REPOSITORY } from '../../../shared/domain/tokens';
 import { User, UserRole } from '../domain/entities/user';
 import type { IUserRepository } from '../domain/repositories/i-user-repository';
 import type { IPasswordHasher } from '../domain/services/i-password-hasher';
@@ -13,7 +11,7 @@ describe('Login', () => {
   let passwordHasher: jest.Mocked<IPasswordHasher>;
   let tokenService: jest.Mocked<ITokenService>;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     const mockUserRepository = {
       findById: jest.fn(),
       findByEmail: jest.fn(),
@@ -28,19 +26,14 @@ describe('Login', () => {
       verify: jest.fn(),
     };
 
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        Login,
-        { provide: USER_REPOSITORY, useValue: mockUserRepository },
-        { provide: PASSWORD_HASHER, useValue: mockPasswordHasher },
-        { provide: TOKEN_SERVICE, useValue: mockTokenService },
-      ],
-    }).compile();
-
-    service = module.get(Login);
-    userRepository = module.get(USER_REPOSITORY);
-    passwordHasher = module.get(PASSWORD_HASHER);
-    tokenService = module.get(TOKEN_SERVICE);
+    service = new Login(
+      mockUserRepository,
+      mockPasswordHasher,
+      mockTokenService,
+    );
+    userRepository = mockUserRepository;
+    passwordHasher = mockPasswordHasher;
+    tokenService = mockTokenService;
   });
 
   it('should authenticate a valid administrator', async () => {
@@ -86,6 +79,6 @@ describe('Login', () => {
         email: 'missing@portfolio.local',
         password: 'secret',
       }),
-    ).rejects.toThrow(UnauthorizedException);
+    ).rejects.toThrow(UnauthorizedError);
   });
 });

@@ -1,16 +1,22 @@
-import { Injectable, Inject } from '@nestjs/common';
 import type { IStatsRepository } from '../domain/repositories/i-stats-repository';
-import { STATS_REPOSITORY } from '../../../shared/domain/tokens';
-import { StatsResult, toStatsResult } from './stats-result';
+import type { IPublishedProjectsCounter } from '../domain/services/i-published-projects-counter';
+import { StatsOutput, toStatsOutput } from './stats-output';
 
-@Injectable()
+export type GetStatsInput = void;
+export type GetStatsOutput = StatsOutput;
+
 export class GetStats {
   constructor(
-    @Inject(STATS_REPOSITORY)
     private readonly statsRepository: IStatsRepository,
+    private readonly publishedProjects: IPublishedProjectsCounter,
   ) {}
 
-  async execute(): Promise<StatsResult> {
-    return toStatsResult(await this.statsRepository.find());
+  async execute(): Promise<GetStatsOutput> {
+    const [stats, projectsCount] = await Promise.all([
+      this.statsRepository.find(),
+      this.publishedProjects.count(),
+    ]);
+
+    return toStatsOutput(stats, projectsCount);
   }
 }

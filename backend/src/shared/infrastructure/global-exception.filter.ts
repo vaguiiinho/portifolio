@@ -7,6 +7,12 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { Prisma } from '../../generated/prisma/client';
+import {
+  ApplicationError,
+  ConflictError,
+  NotFoundError,
+  UnauthorizedError,
+} from '../domain/errors';
 import type { RequestWithId } from './request-id.middleware';
 
 @Catch()
@@ -31,19 +37,28 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         typeof exceptionResponse === 'object' &&
         exceptionResponse !== null
       ) {
-        const responseObj = exceptionResponse as any;
-        message = responseObj.message || message;
+        const responseObj = exceptionResponse as {
+          message?: string | string[];
+          error?: string;
+        };
+        message = (responseObj.message || message) as string;
         error = responseObj.error || error;
       }
+    } else if (exception instanceof ApplicationError) {
+      ({ status, error } = this.describeApplicationError(exception));
+      message = exception.message;
     } else if (this.isPrismaRecordNotFoundError(exception)) {
       status = 404;
       message = 'Resource not found';
       error = 'Not Found';
     } else {
-      this.logger.error(JSON.stringify({
-        requestId: request.requestId,
-        error: exception instanceof Error ? exception.message : String(exception),
-      }));
+      this.logger.error(
+        JSON.stringify({
+          requestId: request.requestId,
+          error:
+            exception instanceof Error ? exception.message : String(exception),
+        }),
+      );
     }
 
     response.status(status).json({
@@ -52,6 +67,22 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       error,
       requestId: request.requestId,
     });
+  }
+
+  private describeApplicationError(exception: ApplicationError): {
+    status: number;
+    error: string;
+  } {
+    if (exception instanceof NotFoundError) {
+      return { status: 404, error: 'Not Found' };
+    }
+    if (exception instanceof ConflictError) {
+      return { status: 409, error: 'Conflict' };
+    }
+    if (exception instanceof UnauthorizedError) {
+      return { status: 401, error: 'Unauthorized' };
+    }
+    return { status: 400, error: 'Bad Request' };
   }
 
   private isPrismaRecordNotFoundError(exception: unknown): boolean {

@@ -16,7 +16,10 @@ describe('createCsrfOriginMiddleware', () => {
   it('allows safe requests and requests without the auth cookie', () => {
     middleware({ method: 'GET', headers: {} } as Request, response, next);
     middleware(
-      { method: 'POST', headers: { origin: 'https://malicious.example' } } as Request,
+      {
+        method: 'POST',
+        headers: { origin: 'https://malicious.example' },
+      } as Request,
       response,
       next,
     );

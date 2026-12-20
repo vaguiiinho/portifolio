@@ -1,6 +1,4 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { SendContact } from './send-contact';
-import { CONTACT_REPOSITORY, ID_GENERATOR } from '../../../shared/domain/tokens';
 import { Contact } from '../domain/entities/contact';
 import { IContactRepository } from '../domain/repositories/i-contact-repository';
 
@@ -9,7 +7,7 @@ describe('SendContact', () => {
   let mockRepository: jest.Mocked<IContactRepository>;
   const idGenerator = { generate: jest.fn(() => 'contact-id') };
 
-  beforeEach(async () => {
+  beforeEach(() => {
     const mockRepo = {
       create: jest.fn(),
       findAll: jest.fn(),
@@ -18,22 +16,8 @@ describe('SendContact', () => {
       delete: jest.fn(),
     };
 
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        SendContact,
-        {
-          provide: CONTACT_REPOSITORY,
-          useValue: mockRepo,
-        },
-        {
-          provide: ID_GENERATOR,
-          useValue: idGenerator,
-        },
-      ],
-    }).compile();
-
-    service = module.get<SendContact>(SendContact);
-    mockRepository = module.get(CONTACT_REPOSITORY);
+    service = new SendContact(mockRepo, idGenerator);
+    mockRepository = mockRepo;
   });
 
   it('should be defined', () => {

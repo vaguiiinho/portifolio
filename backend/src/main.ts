@@ -16,6 +16,10 @@ async function bootstrap() {
 
   environment.validate();
 
+  // The API is only reachable through the nginx reverse proxy (one hop):
+  // trust it so request.ip is the real client IP used by the rate limiter.
+  app.set('trust proxy', 1);
+
   app.useStaticAssets(join(process.cwd(), 'uploads'), {
     prefix: '/uploads/',
   });

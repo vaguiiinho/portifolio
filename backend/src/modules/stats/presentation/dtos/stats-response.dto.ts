@@ -3,5 +3,5 @@ export interface StatsResponseDto {
   projectsCount: number;
   visitors: number;
   events: Record<string, number>;
-  updatedAt: Date;
+  updatedAt: string;
 }

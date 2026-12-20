@@ -3,10 +3,11 @@ import {
   StartedPostgreSqlContainer,
 } from '@testcontainers/postgresql';
 import { execSync } from 'child_process';
-import { StatsPrismaRepository } from './stats-prisma-repository';
+import { STATS_ROW_ID, StatsPrismaRepository } from './stats-prisma-repository';
 import { PrismaService } from '../../../../shared/infrastructure/prisma.service';
 import { EnvironmentService } from '../../../../shared/config';
-import { Stats } from '../../domain/entities/stats';
+import { CounterIncrement, StatsEventKey } from '../../domain/value-objects';
+import { PrismaPublishedProjectsCounter } from '../services/prisma-published-projects-counter';
 
 describe('StatsPrismaRepository (Integration)', () => {
   let container: StartedPostgreSqlContainer;
@@ -49,25 +50,62 @@ describe('StatsPrismaRepository (Integration)', () => {
   });
 
   beforeEach(async () => {
-    // Clean up database
     await prismaService.stats.deleteMany();
+    await prismaService.project.deleteMany();
   });
 
   it('should find stats, creating default if none exist', async () => {
     const stats = await repository.find();
-    expect(stats.id).toBe('1');
-    expect(stats.projectsCount).toBe(0);
+    expect(stats.id).toBe(STATS_ROW_ID);
     expect(stats.visitors).toBe(0);
+    expect(stats.events).toEqual({});
   });
 
-  it('should update stats', async () => {
-    // First find to create default
+  it('should save corrected visitors', async () => {
+    const stats = await repository.find();
+    stats.correctVisitors(200);
+
+    const result = await repository.save(stats);
+
+    expect(result.visitors).toBe(200);
+  });
+
+  it('increments visitors atomically under concurrency', async () => {
+    await Promise.all(
+      Array.from({ length: 20 }, () => repository.incrementVisitors()),
+    );
+
+    expect((await repository.find()).visitors).toBe(20);
+  });
+
+  it('increments event counters atomically under concurrency', async () => {
+    const key = StatsEventKey.create('page:home');
     await repository.find();
 
-    const updatedStats = new Stats('1', 10, 200, new Date());
-    const result = await repository.update(updatedStats);
+    await Promise.all(
+      Array.from({ length: 20 }, () =>
+        repository.incrementEvent(key, CounterIncrement.create(2)),
+      ),
+    );
+    await repository.incrementEvent(
+      StatsEventKey.create('cta:contact'),
+      CounterIncrement.create(),
+    );
 
-    expect(result.projectsCount).toBe(10);
-    expect(result.visitors).toBe(200);
+    expect((await repository.find()).events).toEqual({
+      'page:home': 40,
+      'cta:contact': 1,
+    });
+  });
+
+  it('counts published projects from the projects table', async () => {
+    const counter = new PrismaPublishedProjectsCounter(prismaService);
+    expect(await counter.count()).toBe(0);
+
+    await prismaService.project.create({
+      data: { title: 'Case', description: 'Desc', techStack: ['ts'] },
+    });
+
+    expect(await counter.count()).toBe(1);
   });
 });

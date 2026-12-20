@@ -62,7 +62,16 @@ describe('ProjectsController', () => {
   describe('list', () => {
     it('should return projects', async () => {
       const mockProjects = [
-        { id: '1', title: 'Title', description: 'Desc', techStack: ['Tech'], githubUrl: '', liveUrl: '', featured: false, createdAt: new Date() },
+        {
+          id: '1',
+          title: 'Title',
+          description: 'Desc',
+          techStack: ['Tech'],
+          githubUrl: '',
+          liveUrl: '',
+          featured: false,
+          createdAt: new Date(),
+        },
       ];
       mockListProjects.execute.mockResolvedValue(mockProjects);
 
@@ -75,26 +84,46 @@ describe('ProjectsController', () => {
 
   describe('findById', () => {
     it('should return project if found', async () => {
-      const mockProject = { id: '1', title: 'Title', description: 'Desc', techStack: ['Tech'], githubUrl: '', liveUrl: '', featured: false, createdAt: new Date() };
+      const mockProject = {
+        id: '1',
+        title: 'Title',
+        description: 'Desc',
+        techStack: ['Tech'],
+        githubUrl: '',
+        liveUrl: '',
+        featured: false,
+        createdAt: new Date(),
+      };
       mockFindProject.execute.mockResolvedValue(mockProject);
 
       const result = await controller.findById('1');
 
-      expect(mockFindProject.execute).toHaveBeenCalledWith('1');
+      expect(mockFindProject.execute).toHaveBeenCalledWith({ id: '1' });
       expect(result).toEqual(mockProject);
     });
 
     it('should propagate a not found error', async () => {
       mockFindProject.execute.mockRejectedValue(new Error('Project not found'));
 
-      await expect(controller.findById('1')).rejects.toThrow('Project not found');
+      await expect(controller.findById('1')).rejects.toThrow(
+        'Project not found',
+      );
     });
   });
 
   describe('create', () => {
     it('should create project', async () => {
       const dto = { title: 'Title', description: 'Desc', techStack: ['Tech'] };
-      const mockProject = { id: '1', title: 'Title', description: 'Desc', techStack: ['Tech'], githubUrl: '', liveUrl: '', featured: false, createdAt: new Date() };
+      const mockProject = {
+        id: '1',
+        title: 'Title',
+        description: 'Desc',
+        techStack: ['Tech'],
+        githubUrl: '',
+        liveUrl: '',
+        featured: false,
+        createdAt: new Date(),
+      };
       mockCreateProject.execute.mockResolvedValue(mockProject);
 
       const result = await controller.create(dto);
@@ -104,40 +133,67 @@ describe('ProjectsController', () => {
     });
 
     it('should map a valid uploaded image into the use case input', async () => {
-      const dto = { title: 'Title', description: 'Description', techStack: ['Tech'] };
+      const dto = {
+        title: 'Title',
+        description: 'Description',
+        techStack: ['Tech'],
+      };
       const imageFile = {
         mimetype: 'image/png',
         buffer: Buffer.from('cover'),
         size: 5,
       } as never;
-      const mockProject = { id: '1', ...dto, githubUrl: '', liveUrl: '', imageUrl: 'stored', featured: false, createdAt: new Date() };
+      const mockProject = {
+        id: '1',
+        ...dto,
+        githubUrl: '',
+        liveUrl: '',
+        imageUrl: 'stored',
+        featured: false,
+        createdAt: new Date(),
+      };
       mockCreateProject.execute.mockResolvedValue(mockProject);
 
       await controller.create(dto, { imageFile: [imageFile] });
 
-      expect(mockCreateProject.execute).toHaveBeenCalledWith(expect.objectContaining({
-        imageUrl: 'data:image/png;base64,Y292ZXI=',
-      }));
+      expect(mockCreateProject.execute).toHaveBeenCalledWith(
+        expect.objectContaining({
+          imageUrl: 'data:image/png;base64,Y292ZXI=',
+        }),
+      );
     });
 
     it('should reject a non-image cover upload', async () => {
-      const dto = { title: 'Title', description: 'Description', techStack: ['Tech'] };
+      const dto = {
+        title: 'Title',
+        description: 'Description',
+        techStack: ['Tech'],
+      };
       const invalidFile = {
         mimetype: 'text/plain',
         buffer: Buffer.from('cover'),
         size: 5,
       } as never;
 
-      await expect(controller.create(dto, { imageFile: [invalidFile] })).rejects.toThrow(
-        'Image file must be an image MIME type',
-      );
+      await expect(
+        controller.create(dto, { imageFile: [invalidFile] }),
+      ).rejects.toThrow('Image file must be an image MIME type');
     });
   });
 
   describe('update', () => {
     it('should update project', async () => {
       const dto = { title: 'New Title' };
-      const mockProject = { id: '1', title: 'New Title', description: 'Desc', techStack: ['Tech'], githubUrl: '', liveUrl: '', featured: false, createdAt: new Date() };
+      const mockProject = {
+        id: '1',
+        title: 'New Title',
+        description: 'Desc',
+        techStack: ['Tech'],
+        githubUrl: '',
+        liveUrl: '',
+        featured: false,
+        createdAt: new Date(),
+      };
       mockUpdateProject.execute.mockResolvedValue(mockProject);
 
       const result = await controller.update('1', dto);
@@ -156,7 +212,7 @@ describe('ProjectsController', () => {
 
       const result = await controller.delete('1');
 
-      expect(mockDeleteProject.execute).toHaveBeenCalledWith('1');
+      expect(mockDeleteProject.execute).toHaveBeenCalledWith({ id: '1' });
       expect(result).toBeUndefined();
     });
   });

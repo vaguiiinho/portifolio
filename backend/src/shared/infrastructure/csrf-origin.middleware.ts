@@ -26,6 +26,7 @@ function hasAuthCookie(cookieHeader: string | undefined): boolean {
   return (
     cookieHeader
       ?.split(';')
-      .some((cookie) => cookie.trim().startsWith(`${AUTH_COOKIE_NAME}=`)) ?? false
+      .some((cookie) => cookie.trim().startsWith(`${AUTH_COOKIE_NAME}=`)) ??
+    false
   );
 }
