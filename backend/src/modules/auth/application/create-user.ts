@@ -1,11 +1,12 @@
-import { ConflictException, Inject, Injectable } from '@nestjs/common';
 import { User, UserRole } from '../domain/entities/user';
 import { PlainPassword } from '../domain/value-objects';
 import type { IUserRepository } from '../domain/repositories/i-user-repository';
 import type { IPasswordHasher } from '../domain/services/i-password-hasher';
 import type { IIdGenerator } from '../../../shared/domain/services/i-id-generator';
-import { ID_GENERATOR, PASSWORD_HASHER, USER_REPOSITORY } from '../../../shared/domain/tokens';
+import { ConflictError } from '../../../shared/domain/errors';
 import { toUserResult, UserResult } from './user-result';
+
+export type CreateUserOutput = UserResult;
 
 export interface CreateUserInput {
   email: string;
@@ -13,14 +14,11 @@ export interface CreateUserInput {
   role?: UserRole;
 }
 
-@Injectable()
 export class CreateUser {
   constructor(
-    @Inject(USER_REPOSITORY)
     private readonly userRepository: IUserRepository,
-    @Inject(PASSWORD_HASHER)
     private readonly passwordHasher: IPasswordHasher,
-    @Inject(ID_GENERATOR) private readonly idGenerator: IIdGenerator,
+    private readonly idGenerator: IIdGenerator,
   ) {}
 
   async execute(input: CreateUserInput): Promise<UserResult> {
@@ -29,7 +27,7 @@ export class CreateUser {
     const existingUser = await this.userRepository.findByEmail(email);
 
     if (existingUser) {
-      throw new ConflictException('Email is already in use');
+      throw new ConflictError('Email is already in use');
     }
 
     const now = new Date();

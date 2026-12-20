@@ -8,17 +8,40 @@ import { FindProject } from './application/find-project';
 import { ProjectPrismaRepository } from './infrastructure/repositories/project-prisma-repository';
 import { AuthModule } from '../auth/auth.module';
 import { IdentifiersModule } from '../../shared/infrastructure';
-import { PROJECT_REPOSITORY } from '../../shared/domain/tokens';
+import { ID_GENERATOR, PROJECT_REPOSITORY } from '../../shared/domain/tokens';
+import type { IProjectRepository } from './domain/repositories/i-project-repository';
+import type { IIdGenerator } from '../../shared/domain/services/i-id-generator';
 
 @Module({
   imports: [AuthModule, IdentifiersModule],
   controllers: [ProjectsController],
   providers: [
-    CreateProject,
-    ListProjects,
-    FindProject,
-    UpdateProject,
-    DeleteProject,
+    {
+      provide: CreateProject,
+      useFactory: (repo: IProjectRepository, ids: IIdGenerator) =>
+        new CreateProject(repo, ids),
+      inject: [PROJECT_REPOSITORY, ID_GENERATOR],
+    },
+    {
+      provide: ListProjects,
+      useFactory: (repo: IProjectRepository) => new ListProjects(repo),
+      inject: [PROJECT_REPOSITORY],
+    },
+    {
+      provide: FindProject,
+      useFactory: (repo: IProjectRepository) => new FindProject(repo),
+      inject: [PROJECT_REPOSITORY],
+    },
+    {
+      provide: UpdateProject,
+      useFactory: (repo: IProjectRepository) => new UpdateProject(repo),
+      inject: [PROJECT_REPOSITORY],
+    },
+    {
+      provide: DeleteProject,
+      useFactory: (repo: IProjectRepository) => new DeleteProject(repo),
+      inject: [PROJECT_REPOSITORY],
+    },
     {
       provide: PROJECT_REPOSITORY,
       useClass: ProjectPrismaRepository,

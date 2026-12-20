@@ -1,9 +1,7 @@
 import type {
   Locale,
   LocalizedContent,
-  ServicesContent,
   SiteContent,
-  TestimonialsContent,
   ContactContent,
 } from './site-content';
 
@@ -34,7 +32,9 @@ export class Config {
     this._servicesContent = this.normalizeServicesContent(servicesContent);
     this._testimonialsContent =
       this.normalizeTestimonialsContent(testimonialsContent);
-    this._contactContent = this.normalizeContactContent(contactContent ?? this.defaultContactContent());
+    this._contactContent = this.normalizeContactContent(
+      contactContent ?? this.defaultContactContent(),
+    );
     this._updatedAt = updatedAt;
   }
 
@@ -78,7 +78,9 @@ export class Config {
   }
 
   get contactContent(): SiteContent['contactContent'] {
-    return this.cloneLocalized(this._contactContent, (content) => ({ ...content }));
+    return this.cloneLocalized(this._contactContent, (content) => ({
+      ...content,
+    }));
   }
 
   get updatedAt(): Date {
@@ -224,26 +226,54 @@ export class Config {
   private normalizeContactContent(
     content: SiteContent['contactContent'],
   ): SiteContent['contactContent'] {
-    return this.normalizeLocalized(content, 'Config contact content', (value) => {
-      if (!value || typeof value !== 'object' || Array.isArray(value)) {
-        throw new Error('Config contact content must be an object');
-      }
+    return this.normalizeLocalized(
+      content,
+      'Config contact content',
+      (value) => {
+        if (!value || typeof value !== 'object' || Array.isArray(value)) {
+          throw new Error('Config contact content must be an object');
+        }
 
-      const legacy = value as ContactContent & Record<string, unknown>;
-      return {
-        title: this.required(value.title, 'Config contact title'),
-        subtitle: this.required(value.subtitle, 'Config contact subtitle'),
-        contactTitle: this.required(value.contactTitle, 'Config contact title'),
-        contactDescription: this.required(value.contactDescription, 'Config contact description'),
-        contactNote: this.required(value.contactNote, 'Config contact note'),
-        name: this.required(legacy.name ?? 'Vagner Silva', 'Config contact name'),
-        phone: this.required(legacy.phone ?? '+55 11 99999-9999', 'Config contact phone'),
-        whatsapp: this.required(legacy.whatsapp ?? '+55 11 99999-9999', 'Config contact WhatsApp'),
-        email: this.required(legacy.email ?? 'vaguiiinho5@gmail.com', 'Config contact email'),
-        linkedin: this.required(legacy.linkedin ?? 'https://www.linkedin.com/in/vagner-silv4/', 'Config contact LinkedIn'),
-        github: this.required(legacy.github ?? 'https://github.com/vaguiiinho', 'Config contact GitHub'),
-      };
-    });
+        const legacy = value as ContactContent & Record<string, unknown>;
+        return {
+          title: this.required(value.title, 'Config contact title'),
+          subtitle: this.required(value.subtitle, 'Config contact subtitle'),
+          contactTitle: this.required(
+            value.contactTitle,
+            'Config contact title',
+          ),
+          contactDescription: this.required(
+            value.contactDescription,
+            'Config contact description',
+          ),
+          contactNote: this.required(value.contactNote, 'Config contact note'),
+          name: this.required(
+            legacy.name ?? 'Vagner Silva',
+            'Config contact name',
+          ),
+          phone: this.required(
+            legacy.phone ?? '+55 11 99999-9999',
+            'Config contact phone',
+          ),
+          whatsapp: this.required(
+            legacy.whatsapp ?? '+55 11 99999-9999',
+            'Config contact WhatsApp',
+          ),
+          email: this.required(
+            legacy.email ?? 'vaguiiinho5@gmail.com',
+            'Config contact email',
+          ),
+          linkedin: this.required(
+            legacy.linkedin ?? 'https://www.linkedin.com/in/vagner-silv4/',
+            'Config contact LinkedIn',
+          ),
+          github: this.required(
+            legacy.github ?? 'https://github.com/vaguiiinho',
+            'Config contact GitHub',
+          ),
+        };
+      },
+    );
   }
 
   private defaultContactContent(): SiteContent['contactContent'] {
@@ -256,8 +286,22 @@ export class Config {
       github: 'https://github.com/vaguiiinho',
     };
     return {
-      pt: { title: 'Contato', subtitle: 'Canais diretos para oportunidades e projetos.', contactTitle: 'Informações de contato', contactDescription: 'Escolha o canal mais conveniente.', contactNote: 'Normalmente respondo em até um dia útil.', ...channels },
-      en: { title: 'Contact', subtitle: 'Direct channels for opportunities and projects.', contactTitle: 'Contact information', contactDescription: 'Choose the most convenient channel.', contactNote: 'I usually reply within one business day.', ...channels },
+      pt: {
+        title: 'Contato',
+        subtitle: 'Canais diretos para oportunidades e projetos.',
+        contactTitle: 'Informações de contato',
+        contactDescription: 'Escolha o canal mais conveniente.',
+        contactNote: 'Normalmente respondo em até um dia útil.',
+        ...channels,
+      },
+      en: {
+        title: 'Contact',
+        subtitle: 'Direct channels for opportunities and projects.',
+        contactTitle: 'Contact information',
+        contactDescription: 'Choose the most convenient channel.',
+        contactNote: 'I usually reply within one business day.',
+        ...channels,
+      },
     };
   }
 
@@ -285,7 +329,7 @@ export class Config {
         }
         return [locale, normalize(value)];
       }),
-    ) as LocalizedContent<T>;
+    );
   }
 
   private cloneLocalized<T>(

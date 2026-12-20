@@ -10,7 +10,7 @@ interface HeroProps {
 }
 
 export async function Hero({ locale, showServices = true }: HeroProps) {
-  const stats = await fetchHeroStats()
+  const stats = await fetchHeroStats(locale)
 
   return (
     <section id="home" className="relative min-h-screen flex items-center pt-16 overflow-hidden">

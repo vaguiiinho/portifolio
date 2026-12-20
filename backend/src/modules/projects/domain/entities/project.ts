@@ -30,8 +30,14 @@ export interface ProjectCaseContent {
   resultDescription?: string;
 }
 
-export interface ProjectLocalizedContent { pt: ProjectCaseContent; en: ProjectCaseContent; }
-export interface ProjectCaptions { pt?: string; en?: string; }
+export interface ProjectLocalizedContent {
+  pt: ProjectCaseContent;
+  en: ProjectCaseContent;
+}
+export interface ProjectCaptions {
+  pt?: string;
+  en?: string;
+}
 
 export class Project {
   private _id: string;
@@ -149,8 +155,12 @@ export class Project {
     return this._resultDescription;
   }
 
-  get localizedContent(): ProjectLocalizedContent | undefined { return this._localizedContent; }
-  get captions(): ProjectCaptions | undefined { return this._captions; }
+  get localizedContent(): ProjectLocalizedContent | undefined {
+    return this._localizedContent;
+  }
+  get captions(): ProjectCaptions | undefined {
+    return this._captions;
+  }
 
   get createdAt(): Date {
     return this._createdAt;
@@ -212,8 +222,12 @@ export class Project {
     this._resultDescription = resultDescription;
   }
 
-  updateLocalizedContent(localizedContent?: ProjectLocalizedContent): void { this._localizedContent = localizedContent; }
-  updateCaptions(captions?: ProjectCaptions): void { this._captions = captions; }
+  updateLocalizedContent(localizedContent?: ProjectLocalizedContent): void {
+    this._localizedContent = localizedContent;
+  }
+  updateCaptions(captions?: ProjectCaptions): void {
+    this._captions = captions;
+  }
 
   updateFeatured(featured: boolean): void {
     this._featured = featured;
@@ -249,7 +263,8 @@ export class Project {
     if (details.resultDescription !== undefined) {
       this.updateResultDescription(details.resultDescription);
     }
-    if (details.localizedContent !== undefined) this.updateLocalizedContent(details.localizedContent);
+    if (details.localizedContent !== undefined)
+      this.updateLocalizedContent(details.localizedContent);
     if (details.captions !== undefined) this.updateCaptions(details.captions);
     if (details.featured !== undefined) this.updateFeatured(details.featured);
   }

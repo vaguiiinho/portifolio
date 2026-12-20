@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { GlobalExceptionFilter } from '../src/shared/infrastructure/global-exception.filter';
 import {
   INestApplication,
   UnauthorizedException,
@@ -11,6 +12,19 @@ import { AuthController } from '../src/modules/auth/presentation/auth.controller
 import { ProjectsController } from '../src/modules/projects/presentation/projects.controller';
 import { ConfigController } from '../src/modules/config/presentation/config.controller';
 import { StatsController } from '../src/modules/stats/presentation/stats.controller';
+import { randomUUID } from 'crypto';
+import {
+  CONFIG_REPOSITORY,
+  ID_GENERATOR,
+  PASSWORD_HASHER,
+  PROJECT_REPOSITORY,
+  PUBLISHED_PROJECTS_COUNTER,
+  STATS_REPOSITORY,
+  TOKEN_SERVICE,
+  USER_REPOSITORY,
+} from '../src/shared/domain/tokens';
+import type { IIdGenerator } from '../src/shared/domain/services/i-id-generator';
+import { FindProject } from '../src/modules/projects/application/find-project';
 import { Login } from '../src/modules/auth/application/login';
 import { CreateUser } from '../src/modules/auth/application/create-user';
 import { CreateProject } from '../src/modules/projects/application/create-project';
@@ -22,6 +36,8 @@ import { UpdateConfig } from '../src/modules/config/application/update-config';
 import { GetStats } from '../src/modules/stats/application/get-stats';
 import { UpdateStats } from '../src/modules/stats/application/update-stats';
 import { TrackStatsEvent } from '../src/modules/stats/application/track-stats-event';
+import { RegisterVisit } from '../src/modules/stats/application/register-visit';
+import type { IPublishedProjectsCounter } from '../src/modules/stats/domain/services/i-published-projects-counter';
 import { User, UserRole } from '../src/modules/auth/domain/entities/user';
 import type { IUserRepository } from '../src/modules/auth/domain/repositories/i-user-repository';
 import type { IPasswordHasher } from '../src/modules/auth/domain/services/i-password-hasher';
@@ -35,6 +51,10 @@ import type { IStatsRepository } from '../src/modules/stats/domain/repositories/
 import { Project } from '../src/modules/projects/domain/entities/project';
 import { Config } from '../src/modules/config/domain/entities/config';
 import { Stats } from '../src/modules/stats/domain/entities/stats';
+import {
+  CounterIncrement,
+  StatsEventKey,
+} from '../src/modules/stats/domain/value-objects';
 import { AuthGuard } from '../src/modules/auth/presentation/guards/auth.guard';
 import { RolesGuard } from '../src/modules/auth/presentation/guards/roles.guard';
 import { EnvironmentService } from '../src/shared/config';
@@ -50,27 +70,27 @@ class InMemoryUserRepository implements IUserRepository {
   }
 
   findById(id: string): Promise<User | null> {
-    return this.users.get(id) ?? null;
+    return Promise.resolve(this.users.get(id) ?? null);
   }
 
   findByEmail(email: string): Promise<User | null> {
-    return this.users.get(email) ?? null;
+    return Promise.resolve(this.users.get(email) ?? null);
   }
 
   create(user: User): Promise<User> {
     this.users.set(user.email, user);
     this.users.set(user.id, user);
-    return user;
+    return Promise.resolve(user);
   }
 }
 
 class InMemoryPasswordHasher implements IPasswordHasher {
   hash(password: string): Promise<string> {
-    return `hash:${password}`;
+    return Promise.resolve(`hash:${password}`);
   }
 
   compare(password: string, hash: string): Promise<boolean> {
-    return hash === `hash:${password}`;
+    return Promise.resolve(hash === `hash:${password}`);
   }
 }
 
@@ -128,25 +148,26 @@ class InMemoryProjectRepository implements IProjectRepository {
   }
 
   findAll(): Promise<Project[]> {
-    return [...this.projects.values()];
+    return Promise.resolve([...this.projects.values()]);
   }
 
   findById(id: string): Promise<Project | null> {
-    return this.projects.get(id) ?? null;
+    return Promise.resolve(this.projects.get(id) ?? null);
   }
 
   create(project: Project): Promise<Project> {
     this.projects.set(project.id, project);
-    return project;
+    return Promise.resolve(project);
   }
 
   update(project: Project): Promise<Project> {
     this.projects.set(project.id, project);
-    return project;
+    return Promise.resolve(project);
   }
 
   delete(id: string): Promise<void> {
     this.projects.delete(id);
+    return Promise.resolve();
   }
 }
 
@@ -155,40 +176,61 @@ class InMemoryConfigRepository implements IConfigRepository {
     'config-1',
     'Portfolio',
     'Initial description',
+    { pt: ['Bio'] },
+    {
+      pt: {
+        ctaTitle: 'CTA',
+        ctaDescription: 'CTA description',
+        ctaLabel: 'Contact',
+        cards: [],
+      },
+    },
+    { pt: { cards: [], trustPoints: [] } },
     new Date('2026-06-28T00:00:00.000Z'),
   );
 
   find(): Promise<Config> {
-    return this.config;
+    return Promise.resolve(this.config);
   }
 
   update(config: Config): Promise<Config> {
     this.config = config;
-    return this.config;
+    return Promise.resolve(this.config);
   }
 }
 
 class InMemoryStatsRepository implements IStatsRepository {
   private stats = new Stats(
     'stats-1',
-    1,
     42,
     new Date('2026-06-28T00:00:00.000Z'),
-    { 'page:home': 4, 'project:view:project-1': 3, 'cta:contact': 2 },
+    {
+      'page:home': 4,
+      'project:view:project-1': 3,
+      'cta:contact': 2,
+    },
   );
 
   find(): Promise<Stats> {
-    return this.stats;
+    return Promise.resolve(this.stats);
   }
 
-  update(stats: Stats): Promise<Stats> {
+  save(stats: Stats): Promise<Stats> {
     this.stats = stats;
-    return this.stats;
+    return Promise.resolve(this.stats);
   }
 
-  trackEvent(key: string, increment = 1): Promise<Stats> {
+  incrementVisitors(): Promise<void> {
+    this.stats.registerVisit();
+    return Promise.resolve();
+  }
+
+  incrementEvent(
+    key: StatsEventKey,
+    increment: CounterIncrement,
+  ): Promise<void> {
     this.stats.trackEvent(key, increment);
-    return this.stats;
+    return Promise.resolve();
   }
 }
 
@@ -240,23 +282,102 @@ describe('Auth and permissions e2e', () => {
         StatsController,
       ],
       providers: [
-        Login,
-        CreateUser,
-        CreateProject,
-        ListProjects,
-        UpdateProject,
-        DeleteProject,
-        GetConfig,
-        UpdateConfig,
-        GetStats,
-        UpdateStats,
-        TrackStatsEvent,
         {
-          provide: 'IUserRepository',
+          provide: Login,
+          useFactory: (
+            users: IUserRepository,
+            hasher: IPasswordHasher,
+            tokens: ITokenService,
+          ) => new Login(users, hasher, tokens),
+          inject: [USER_REPOSITORY, PASSWORD_HASHER, TOKEN_SERVICE],
+        },
+        {
+          provide: CreateUser,
+          useFactory: (
+            users: IUserRepository,
+            hasher: IPasswordHasher,
+            ids: IIdGenerator,
+          ) => new CreateUser(users, hasher, ids),
+          inject: [USER_REPOSITORY, PASSWORD_HASHER, ID_GENERATOR],
+        },
+        {
+          provide: CreateProject,
+          useFactory: (repo: IProjectRepository, ids: IIdGenerator) =>
+            new CreateProject(repo, ids),
+          inject: [PROJECT_REPOSITORY, ID_GENERATOR],
+        },
+        {
+          provide: ListProjects,
+          useFactory: (repo: IProjectRepository) => new ListProjects(repo),
+          inject: [PROJECT_REPOSITORY],
+        },
+        {
+          provide: FindProject,
+          useFactory: (repo: IProjectRepository) => new FindProject(repo),
+          inject: [PROJECT_REPOSITORY],
+        },
+        {
+          provide: UpdateProject,
+          useFactory: (repo: IProjectRepository) => new UpdateProject(repo),
+          inject: [PROJECT_REPOSITORY],
+        },
+        {
+          provide: DeleteProject,
+          useFactory: (repo: IProjectRepository) => new DeleteProject(repo),
+          inject: [PROJECT_REPOSITORY],
+        },
+        {
+          provide: GetConfig,
+          useFactory: (repo: IConfigRepository) => new GetConfig(repo),
+          inject: [CONFIG_REPOSITORY],
+        },
+        {
+          provide: UpdateConfig,
+          useFactory: (repo: IConfigRepository) => new UpdateConfig(repo),
+          inject: [CONFIG_REPOSITORY],
+        },
+        {
+          provide: ID_GENERATOR,
+          useValue: { generate: () => randomUUID() } satisfies IIdGenerator,
+        },
+        {
+          provide: GetStats,
+          useFactory: (
+            repo: IStatsRepository,
+            counter: IPublishedProjectsCounter,
+          ) => new GetStats(repo, counter),
+          inject: [STATS_REPOSITORY, PUBLISHED_PROJECTS_COUNTER],
+        },
+        {
+          provide: UpdateStats,
+          useFactory: (
+            repo: IStatsRepository,
+            counter: IPublishedProjectsCounter,
+          ) => new UpdateStats(repo, counter),
+          inject: [STATS_REPOSITORY, PUBLISHED_PROJECTS_COUNTER],
+        },
+        {
+          provide: TrackStatsEvent,
+          useFactory: (repo: IStatsRepository) => new TrackStatsEvent(repo),
+          inject: [STATS_REPOSITORY],
+        },
+        {
+          provide: RegisterVisit,
+          useFactory: (repo: IStatsRepository) => new RegisterVisit(repo),
+          inject: [STATS_REPOSITORY],
+        },
+        {
+          provide: PUBLISHED_PROJECTS_COUNTER,
+          useValue: {
+            count: () => Promise.resolve(1),
+          } satisfies IPublishedProjectsCounter,
+        },
+        {
+          provide: USER_REPOSITORY,
           useValue: new InMemoryUserRepository([adminUser, visitorUser]),
         },
-        { provide: 'IPasswordHasher', useValue: new InMemoryPasswordHasher() },
-        { provide: 'ITokenService', useValue: tokenService },
+        { provide: PASSWORD_HASHER, useValue: new InMemoryPasswordHasher() },
+        { provide: TOKEN_SERVICE, useValue: tokenService },
         {
           provide: EnvironmentService,
           useValue: {
@@ -265,15 +386,15 @@ describe('Auth and permissions e2e', () => {
           },
         },
         {
-          provide: 'IProjectRepository',
+          provide: PROJECT_REPOSITORY,
           useValue: new InMemoryProjectRepository([initialProject]),
         },
         {
-          provide: 'IConfigRepository',
+          provide: CONFIG_REPOSITORY,
           useValue: new InMemoryConfigRepository(),
         },
         {
-          provide: 'IStatsRepository',
+          provide: STATS_REPOSITORY,
           useValue: new InMemoryStatsRepository(),
         },
         { provide: Reflector, useClass: Reflector },
@@ -283,6 +404,7 @@ describe('Auth and permissions e2e', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
+    app.useGlobalFilters(new GlobalExceptionFilter());
     app.useGlobalPipes(
       new ValidationPipe({
         whitelist: true,
@@ -301,7 +423,22 @@ describe('Auth and permissions e2e', () => {
   it('keeps public routes open', async () => {
     await request(app.getHttpServer()).get('/projects').expect(200);
     await request(app.getHttpServer()).get('/config').expect(200);
-    await request(app.getHttpServer()).get('/stats').expect(200);
+    const stats = await request(app.getHttpServer()).get('/stats').expect(200);
+    expect(stats.body).toMatchObject({ projectsCount: 1, visitors: 42 });
+    await request(app.getHttpServer()).post('/stats/visits').expect(204);
+    await request(app.getHttpServer())
+      .post('/stats/events')
+      .send({ key: 'cta:contact' })
+      .expect(204);
+    const updated = await request(app.getHttpServer())
+      .get('/stats')
+      .expect(200);
+    expect(updated.body).toMatchObject({ visitors: 43 });
+    expect(
+      (updated.body as { events: Record<string, number> }).events[
+        'cta:contact'
+      ],
+    ).toBe(3);
   });
 
   it('authenticates and resolves the current user', async () => {
@@ -376,7 +513,9 @@ describe('Auth and permissions e2e', () => {
           email: 'new-admin@portfolio.local',
           role: UserRole.administrador,
         });
-        expect(body.passwordHash).toBeUndefined();
+        expect(
+          (body as { passwordHash?: string }).passwordHash,
+        ).toBeUndefined();
       });
 
     await request(app.getHttpServer())

@@ -142,6 +142,8 @@ describe('Config', () => {
     });
 
     expect(config.contactContent.pt?.email).toBe('vaguiiinho5@gmail.com');
-    expect(config.contactContent.pt?.github).toBe('https://github.com/vaguiiinho');
+    expect(config.contactContent.pt?.github).toBe(
+      'https://github.com/vaguiiinho',
+    );
   });
 });

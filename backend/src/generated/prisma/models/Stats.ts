@@ -27,32 +27,27 @@ export type AggregateStats = {
 }
 
 export type StatsAvgAggregateOutputType = {
-  projectsCount: number | null
   visitors: number | null
 }
 
 export type StatsSumAggregateOutputType = {
-  projectsCount: number | null
   visitors: number | null
 }
 
 export type StatsMinAggregateOutputType = {
   id: string | null
-  projectsCount: number | null
   visitors: number | null
   updatedAt: Date | null
 }
 
 export type StatsMaxAggregateOutputType = {
   id: string | null
-  projectsCount: number | null
   visitors: number | null
   updatedAt: Date | null
 }
 
 export type StatsCountAggregateOutputType = {
   id: number
-  projectsCount: number
   visitors: number
   events: number
   updatedAt: number
@@ -61,32 +56,27 @@ export type StatsCountAggregateOutputType = {
 
 
 export type StatsAvgAggregateInputType = {
-  projectsCount?: true
   visitors?: true
 }
 
 export type StatsSumAggregateInputType = {
-  projectsCount?: true
   visitors?: true
 }
 
 export type StatsMinAggregateInputType = {
   id?: true
-  projectsCount?: true
   visitors?: true
   updatedAt?: true
 }
 
 export type StatsMaxAggregateInputType = {
   id?: true
-  projectsCount?: true
   visitors?: true
   updatedAt?: true
 }
 
 export type StatsCountAggregateInputType = {
   id?: true
-  projectsCount?: true
   visitors?: true
   events?: true
   updatedAt?: true
@@ -181,7 +171,6 @@ export type StatsGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type StatsGroupByOutputType = {
   id: string
-  projectsCount: number
   visitors: number
   events: runtime.JsonValue
   updatedAt: Date
@@ -212,7 +201,6 @@ export type StatsWhereInput = {
   OR?: Prisma.StatsWhereInput[]
   NOT?: Prisma.StatsWhereInput | Prisma.StatsWhereInput[]
   id?: Prisma.StringFilter<"Stats"> | string
-  projectsCount?: Prisma.IntFilter<"Stats"> | number
   visitors?: Prisma.IntFilter<"Stats"> | number
   events?: Prisma.JsonFilter<"Stats">
   updatedAt?: Prisma.DateTimeFilter<"Stats"> | Date | string
@@ -220,7 +208,6 @@ export type StatsWhereInput = {
 
 export type StatsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  projectsCount?: Prisma.SortOrder
   visitors?: Prisma.SortOrder
   events?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -231,7 +218,6 @@ export type StatsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.StatsWhereInput | Prisma.StatsWhereInput[]
   OR?: Prisma.StatsWhereInput[]
   NOT?: Prisma.StatsWhereInput | Prisma.StatsWhereInput[]
-  projectsCount?: Prisma.IntFilter<"Stats"> | number
   visitors?: Prisma.IntFilter<"Stats"> | number
   events?: Prisma.JsonFilter<"Stats">
   updatedAt?: Prisma.DateTimeFilter<"Stats"> | Date | string
@@ -239,7 +225,6 @@ export type StatsWhereUniqueInput = Prisma.AtLeast<{
 
 export type StatsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  projectsCount?: Prisma.SortOrder
   visitors?: Prisma.SortOrder
   events?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -255,7 +240,6 @@ export type StatsScalarWhereWithAggregatesInput = {
   OR?: Prisma.StatsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.StatsScalarWhereWithAggregatesInput | Prisma.StatsScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Stats"> | string
-  projectsCount?: Prisma.IntWithAggregatesFilter<"Stats"> | number
   visitors?: Prisma.IntWithAggregatesFilter<"Stats"> | number
   events?: Prisma.JsonWithAggregatesFilter<"Stats">
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Stats"> | Date | string
@@ -263,7 +247,6 @@ export type StatsScalarWhereWithAggregatesInput = {
 
 export type StatsCreateInput = {
   id?: string
-  projectsCount?: number
   visitors?: number
   events?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Date | string
@@ -271,7 +254,6 @@ export type StatsCreateInput = {
 
 export type StatsUncheckedCreateInput = {
   id?: string
-  projectsCount?: number
   visitors?: number
   events?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Date | string
@@ -279,7 +261,6 @@ export type StatsUncheckedCreateInput = {
 
 export type StatsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  projectsCount?: Prisma.IntFieldUpdateOperationsInput | number
   visitors?: Prisma.IntFieldUpdateOperationsInput | number
   events?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -287,7 +268,6 @@ export type StatsUpdateInput = {
 
 export type StatsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  projectsCount?: Prisma.IntFieldUpdateOperationsInput | number
   visitors?: Prisma.IntFieldUpdateOperationsInput | number
   events?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -295,7 +275,6 @@ export type StatsUncheckedUpdateInput = {
 
 export type StatsCreateManyInput = {
   id?: string
-  projectsCount?: number
   visitors?: number
   events?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Date | string
@@ -303,7 +282,6 @@ export type StatsCreateManyInput = {
 
 export type StatsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  projectsCount?: Prisma.IntFieldUpdateOperationsInput | number
   visitors?: Prisma.IntFieldUpdateOperationsInput | number
   events?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -311,7 +289,6 @@ export type StatsUpdateManyMutationInput = {
 
 export type StatsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  projectsCount?: Prisma.IntFieldUpdateOperationsInput | number
   visitors?: Prisma.IntFieldUpdateOperationsInput | number
   events?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -319,33 +296,28 @@ export type StatsUncheckedUpdateManyInput = {
 
 export type StatsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  projectsCount?: Prisma.SortOrder
   visitors?: Prisma.SortOrder
   events?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type StatsAvgOrderByAggregateInput = {
-  projectsCount?: Prisma.SortOrder
   visitors?: Prisma.SortOrder
 }
 
 export type StatsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  projectsCount?: Prisma.SortOrder
   visitors?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type StatsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  projectsCount?: Prisma.SortOrder
   visitors?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type StatsSumOrderByAggregateInput = {
-  projectsCount?: Prisma.SortOrder
   visitors?: Prisma.SortOrder
 }
 
@@ -361,7 +333,6 @@ export type IntFieldUpdateOperationsInput = {
 
 export type StatsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  projectsCount?: boolean
   visitors?: boolean
   events?: boolean
   updatedAt?: boolean
@@ -369,7 +340,6 @@ export type StatsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 
 export type StatsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  projectsCount?: boolean
   visitors?: boolean
   events?: boolean
   updatedAt?: boolean
@@ -377,7 +347,6 @@ export type StatsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type StatsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  projectsCount?: boolean
   visitors?: boolean
   events?: boolean
   updatedAt?: boolean
@@ -385,20 +354,18 @@ export type StatsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type StatsSelectScalar = {
   id?: boolean
-  projectsCount?: boolean
   visitors?: boolean
   events?: boolean
   updatedAt?: boolean
 }
 
-export type StatsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectsCount" | "visitors" | "events" | "updatedAt", ExtArgs["result"]["stats"]>
+export type StatsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "visitors" | "events" | "updatedAt", ExtArgs["result"]["stats"]>
 
 export type $StatsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Stats"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    projectsCount: number
     visitors: number
     events: runtime.JsonValue
     updatedAt: Date
@@ -826,7 +793,6 @@ export interface Prisma__StatsClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface StatsFieldRefs {
   readonly id: Prisma.FieldRef<"Stats", 'String'>
-  readonly projectsCount: Prisma.FieldRef<"Stats", 'Int'>
   readonly visitors: Prisma.FieldRef<"Stats", 'Int'>
   readonly events: Prisma.FieldRef<"Stats", 'Json'>
   readonly updatedAt: Prisma.FieldRef<"Stats", 'DateTime'>

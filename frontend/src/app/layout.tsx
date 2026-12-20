@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { ThemeProvider } from "@/components/theme-provider"
 import { AuthProvider } from "@/components/auth/auth-provider"
+import { VisitBeacon } from "@/components/portfolio/visit-beacon"
 import './globals.css'
 import { fetchSiteConfig, siteDefaults } from '@/lib/site-config'
 import { getLocale } from "@/lib/locale-server"
@@ -83,6 +84,7 @@ export default async function RootLayout({
       <body className="font-sans antialiased bg-background">
         <ThemeProvider>
           <AuthProvider>{children}</AuthProvider>
+          <VisitBeacon />
         </ThemeProvider>
       </body>
     </html>

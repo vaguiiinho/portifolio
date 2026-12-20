@@ -1,4 +1,4 @@
-import { ConflictException } from '@nestjs/common';
+import { ConflictError } from '../../../shared/domain/errors';
 import { CreateUser } from './create-user';
 import { User, UserRole } from '../domain/entities/user';
 import type { IUserRepository } from '../domain/repositories/i-user-repository';
@@ -28,7 +28,7 @@ describe('CreateUser', () => {
   it('creates an administrator with a hashed password', async () => {
     userRepository.findByEmail.mockResolvedValue(null);
     passwordHasher.hash.mockResolvedValue('hashed-password');
-    userRepository.create.mockImplementation(async (user) => user);
+    userRepository.create.mockImplementation((user) => Promise.resolve(user));
 
     const result = await service.execute({
       email: ' Admin@Portfolio.Local ',
@@ -62,7 +62,7 @@ describe('CreateUser', () => {
         email: 'admin@portfolio.local',
         password: 'secret123',
       }),
-    ).rejects.toThrow(ConflictException);
+    ).rejects.toThrow(ConflictError);
     expect(passwordHasher.hash).not.toHaveBeenCalled();
   });
 });

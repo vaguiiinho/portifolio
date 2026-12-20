@@ -8,14 +8,39 @@ import { JwtTokenService } from './infrastructure/services/jwt-token.service';
 import { AuthGuard } from './presentation/guards/auth.guard';
 import { RolesGuard } from './presentation/guards/roles.guard';
 import { IdentifiersModule, RateLimitGuard } from '../../shared/infrastructure';
-import { PASSWORD_HASHER, TOKEN_SERVICE, USER_REPOSITORY } from '../../shared/domain/tokens';
+import {
+  ID_GENERATOR,
+  PASSWORD_HASHER,
+  TOKEN_SERVICE,
+  USER_REPOSITORY,
+} from '../../shared/domain/tokens';
+import type { IUserRepository } from './domain/repositories/i-user-repository';
+import type { IPasswordHasher } from './domain/services/i-password-hasher';
+import type { ITokenService } from './domain/services/i-token-service';
+import type { IIdGenerator } from '../../shared/domain/services/i-id-generator';
 
 @Module({
   imports: [IdentifiersModule],
   controllers: [AuthController],
   providers: [
-    Login,
-    CreateUser,
+    {
+      provide: Login,
+      useFactory: (
+        users: IUserRepository,
+        hasher: IPasswordHasher,
+        tokens: ITokenService,
+      ) => new Login(users, hasher, tokens),
+      inject: [USER_REPOSITORY, PASSWORD_HASHER, TOKEN_SERVICE],
+    },
+    {
+      provide: CreateUser,
+      useFactory: (
+        users: IUserRepository,
+        hasher: IPasswordHasher,
+        ids: IIdGenerator,
+      ) => new CreateUser(users, hasher, ids),
+      inject: [USER_REPOSITORY, PASSWORD_HASHER, ID_GENERATOR],
+    },
     AuthGuard,
     RolesGuard,
     RateLimitGuard,

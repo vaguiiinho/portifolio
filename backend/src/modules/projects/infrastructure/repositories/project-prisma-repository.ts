@@ -15,7 +15,7 @@ export class ProjectPrismaRepository implements IProjectRepository {
     const projects = await this.prisma.project.findMany({
       orderBy: [{ featured: 'desc' }, { createdAt: 'desc' }],
     });
-    return projects.map(ProjectPrismaMapper.toDomain);
+    return projects.map((project) => ProjectPrismaMapper.toDomain(project));
   }
 
   async findById(id: string): Promise<Project | null> {
@@ -47,7 +47,11 @@ export class ProjectPrismaRepository implements IProjectRepository {
           createdAt: _createdAt,
           ...data
         } = ProjectPrismaMapper.toPersistence(project);
-        return { ...data, videoUrl: videoUrl || null, imageUrl: imageUrl || null };
+        return {
+          ...data,
+          videoUrl: videoUrl || null,
+          imageUrl: imageUrl || null,
+        };
       })(),
     });
     return ProjectPrismaMapper.toDomain(updated);
@@ -105,17 +109,25 @@ export class ProjectPrismaRepository implements IProjectRepository {
     const uploadsDir = join(process.cwd(), 'uploads', 'projects');
     const fileName = `${randomUUID()}${this.imageExtension(match[1])}`;
     await mkdir(uploadsDir, { recursive: true });
-    await writeFile(join(uploadsDir, fileName), Buffer.from(match[2], 'base64'));
+    await writeFile(
+      join(uploadsDir, fileName),
+      Buffer.from(match[2], 'base64'),
+    );
     return `/uploads/projects/${fileName}`;
   }
 
   private imageExtension(mimeType: string): string {
     switch (mimeType.toLowerCase()) {
-      case 'image/jpeg': return '.jpg';
-      case 'image/png': return '.png';
-      case 'image/webp': return '.webp';
-      case 'image/gif': return '.gif';
-      default: return '.img';
+      case 'image/jpeg':
+        return '.jpg';
+      case 'image/png':
+        return '.png';
+      case 'image/webp':
+        return '.webp';
+      case 'image/gif':
+        return '.gif';
+      default:
+        return '.img';
     }
   }
 }

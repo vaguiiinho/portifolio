@@ -1,8 +1,6 @@
-import { Injectable, Inject } from '@nestjs/common';
 import { Contact } from '../domain/entities/contact';
 import type { IContactRepository } from '../domain/repositories/i-contact-repository';
 import type { IIdGenerator } from '../../../shared/domain/services/i-id-generator';
-import { CONTACT_REPOSITORY, ID_GENERATOR } from '../../../shared/domain/tokens';
 import { ContactResult, toContactResult } from './contact-result';
 
 export interface SendContactInput {
@@ -11,15 +9,15 @@ export interface SendContactInput {
   message: string;
 }
 
-@Injectable()
+export type SendContactOutput = ContactResult;
+
 export class SendContact {
   constructor(
-    @Inject(CONTACT_REPOSITORY)
     private readonly contactRepository: IContactRepository,
-    @Inject(ID_GENERATOR) private readonly idGenerator: IIdGenerator,
+    private readonly idGenerator: IIdGenerator,
   ) {}
 
-  async execute(input: SendContactInput): Promise<ContactResult> {
+  async execute(input: SendContactInput): Promise<SendContactOutput> {
     const id = this.idGenerator.generate();
     const createdAt = new Date();
 

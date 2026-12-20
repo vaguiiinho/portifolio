@@ -10,7 +10,9 @@ export class ContactPrismaRepository implements IContactRepository {
 
   async findAll(): Promise<Contact[]> {
     const prismaContacts = await this.prisma.contact.findMany();
-    return prismaContacts.map(ContactPrismaMapper.toDomain);
+    return prismaContacts.map((contact) =>
+      ContactPrismaMapper.toDomain(contact),
+    );
   }
 
   async findById(id: string): Promise<Contact | null> {

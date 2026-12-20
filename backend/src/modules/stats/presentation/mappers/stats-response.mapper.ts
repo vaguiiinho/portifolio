@@ -1,6 +1,6 @@
-import type { StatsResult } from '../../application/stats-result';
+import type { StatsOutput } from '../../application/stats-output';
 import type { StatsResponseDto } from '../dtos/stats-response.dto';
 
-export function toStatsResponse(result: StatsResult): StatsResponseDto {
-  return { ...result, events: { ...result.events } };
+export function toStatsResponse(output: StatsOutput): StatsResponseDto {
+  return { ...output, events: { ...output.events } };
 }

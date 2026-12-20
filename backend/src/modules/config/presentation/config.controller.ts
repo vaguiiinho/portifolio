@@ -1,8 +1,17 @@
-import { BadRequestException, Body, Controller, Get, Post, Put, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Post,
+  Put,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { mkdir, writeFile } from 'fs/promises';
 import { join } from 'path';
-import type { File as MulterFile } from 'multer';
 import { GetConfig } from '../application/get-config';
 import { UpdateConfig } from '../application/update-config';
 import { UpdateConfigDto } from './dtos';
@@ -34,8 +43,10 @@ export class ConfigController {
   @Post('resume')
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(UserRole.administrador)
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
-  async uploadResume(@UploadedFile() file?: MulterFile) {
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }),
+  )
+  async uploadResume(@UploadedFile() file?: Express.Multer.File) {
     if (!file || file.mimetype !== 'application/pdf') {
       throw new BadRequestException('Envie um arquivo PDF de até 10 MB');
     }

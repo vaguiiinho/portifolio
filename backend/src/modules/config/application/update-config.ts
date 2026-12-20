@@ -1,7 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
 import type { SiteContent } from '../domain/entities/site-content';
 import type { IConfigRepository } from '../domain/repositories/i-config-repository';
-import { CONFIG_REPOSITORY } from '../../../shared/domain/tokens';
 import { ConfigResult, toConfigResult } from './config-result';
 import { Config } from '../domain/entities/config';
 
@@ -14,14 +12,12 @@ export interface UpdateConfigInput {
   contactContent?: SiteContent['contactContent'];
 }
 
-@Injectable()
-export class UpdateConfig {
-  constructor(
-    @Inject(CONFIG_REPOSITORY)
-    private readonly configRepository: IConfigRepository,
-  ) {}
+export type UpdateConfigOutput = ConfigResult;
 
-  async execute(input: UpdateConfigInput): Promise<ConfigResult> {
+export class UpdateConfig {
+  constructor(private readonly configRepository: IConfigRepository) {}
+
+  async execute(input: UpdateConfigInput): Promise<UpdateConfigOutput> {
     const existingConfig = await this.configRepository.find();
 
     const updatedConfig = new Config(

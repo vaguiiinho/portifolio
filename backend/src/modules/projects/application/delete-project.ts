@@ -1,18 +1,16 @@
-import { Injectable, Inject } from '@nestjs/common';
+import { NotFoundError } from '../../../shared/domain/errors';
 import type { IProjectRepository } from '../domain/repositories/i-project-repository';
-import { PROJECT_REPOSITORY } from '../../../shared/domain/tokens';
 
-@Injectable()
+export type DeleteProjectInput = { id: string };
+export type DeleteProjectOutput = void;
+
 export class DeleteProject {
-  constructor(
-    @Inject(PROJECT_REPOSITORY)
-    private readonly projectRepository: IProjectRepository,
-  ) {}
+  constructor(private readonly projectRepository: IProjectRepository) {}
 
-  async execute(id: string): Promise<void> {
+  async execute({ id }: DeleteProjectInput): Promise<DeleteProjectOutput> {
     const existingProject = await this.projectRepository.findById(id);
     if (!existingProject) {
-      throw new Error('Project not found');
+      throw new NotFoundError('Project not found');
     }
 
     return this.projectRepository.delete(id);

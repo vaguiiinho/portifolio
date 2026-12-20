@@ -1,25 +1,20 @@
-import { Injectable, Inject } from '@nestjs/common';
 import type { IStatsRepository } from '../domain/repositories/i-stats-repository';
-import { STATS_REPOSITORY } from '../../../shared/domain/tokens';
-import { StatsResult, toStatsResult } from './stats-result';
+import { CounterIncrement, StatsEventKey } from '../domain/value-objects';
 
 export interface TrackStatsEventInput {
   key: string;
   increment?: number;
 }
 
-@Injectable()
+export type TrackStatsEventOutput = void;
+
 export class TrackStatsEvent {
-  constructor(
-    @Inject(STATS_REPOSITORY)
-    private readonly statsRepository: IStatsRepository,
-  ) {}
+  constructor(private readonly statsRepository: IStatsRepository) {}
 
-  async execute(input: TrackStatsEventInput): Promise<StatsResult> {
-    const stats = await this.statsRepository.find();
-    const increment = input.increment ?? 1;
+  async execute(input: TrackStatsEventInput): Promise<TrackStatsEventOutput> {
+    const key = StatsEventKey.create(input.key);
+    const increment = CounterIncrement.create(input.increment);
 
-    stats.trackEvent(input.key, increment);
-    return toStatsResult(await this.statsRepository.update(stats));
+    await this.statsRepository.incrementEvent(key, increment);
   }
 }

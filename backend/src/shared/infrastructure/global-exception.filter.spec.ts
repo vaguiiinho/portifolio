@@ -1,13 +1,23 @@
-import { ArgumentsHost, HttpException, HttpStatus, Logger } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  HttpException,
+  HttpStatus,
+  Logger,
+} from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { Response } from 'express';
 import { Prisma } from '../../generated/prisma/client';
+import {
+  ConflictError,
+  NotFoundError,
+  UnauthorizedError,
+} from '../domain/errors';
 import { GlobalExceptionFilter } from './global-exception.filter';
 
 describe('GlobalExceptionFilter', () => {
   let filter: GlobalExceptionFilter;
-  let mockResponse: Partial<Response>;
-  let mockHost: Partial<ArgumentsHost>;
+  let statusMock: jest.Mock;
+  let jsonMock: jest.Mock;
+  let mockHost: ArgumentsHost;
 
   beforeEach(async () => {
     jest.spyOn(Logger.prototype, 'error').mockImplementation();
@@ -17,21 +27,37 @@ describe('GlobalExceptionFilter', () => {
 
     filter = module.get<GlobalExceptionFilter>(GlobalExceptionFilter);
 
-    mockResponse = {
-      status: jest.fn().mockReturnThis(),
-      json: jest.fn(),
-    };
+    jsonMock = jest.fn();
+    statusMock = jest.fn();
+    const mockResponse = { status: statusMock, json: jsonMock };
+    statusMock.mockReturnValue(mockResponse);
 
     mockHost = {
       switchToHttp: jest.fn().mockReturnValue({
         getResponse: jest.fn().mockReturnValue(mockResponse),
         getRequest: jest.fn().mockReturnValue({ requestId: 'test-request-id' }),
       }),
-    };
+    } as unknown as ArgumentsHost;
   });
 
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it.each([
+    [new NotFoundError('missing'), 404, 'Not Found'],
+    [new ConflictError('taken'), 409, 'Conflict'],
+    [new UnauthorizedError('nope'), 401, 'Unauthorized'],
+  ])('should translate application error %p', (exception, status, error) => {
+    filter.catch(exception, mockHost);
+
+    expect(statusMock).toHaveBeenCalledWith(status);
+    expect(jsonMock).toHaveBeenCalledWith({
+      statusCode: status,
+      message: exception.message,
+      error,
+      requestId: 'test-request-id',
+    });
   });
 
   it('should handle HttpException correctly', () => {
@@ -42,8 +68,8 @@ describe('GlobalExceptionFilter', () => {
 
     filter.catch(exception, mockHost);
 
-    expect(mockResponse.status).toHaveBeenCalledWith(HttpStatus.BAD_REQUEST);
-    expect(mockResponse.json).toHaveBeenCalledWith({
+    expect(statusMock).toHaveBeenCalledWith(HttpStatus.BAD_REQUEST);
+    expect(jsonMock).toHaveBeenCalledWith({
       statusCode: HttpStatus.BAD_REQUEST,
       message: 'Test error',
       error: 'Bad Request',
@@ -59,8 +85,8 @@ describe('GlobalExceptionFilter', () => {
 
     filter.catch(exception, mockHost);
 
-    expect(mockResponse.status).toHaveBeenCalledWith(HttpStatus.UNAUTHORIZED);
-    expect(mockResponse.json).toHaveBeenCalledWith({
+    expect(statusMock).toHaveBeenCalledWith(HttpStatus.UNAUTHORIZED);
+    expect(jsonMock).toHaveBeenCalledWith({
       statusCode: HttpStatus.UNAUTHORIZED,
       message: 'Custom message',
       error: 'Custom Error',
@@ -73,8 +99,8 @@ describe('GlobalExceptionFilter', () => {
 
     filter.catch(exception, mockHost);
 
-    expect(mockResponse.status).toHaveBeenCalledWith(500);
-    expect(mockResponse.json).toHaveBeenCalledWith({
+    expect(statusMock).toHaveBeenCalledWith(500);
+    expect(jsonMock).toHaveBeenCalledWith({
       statusCode: 500,
       message: 'Internal server error',
       error: 'Internal Server Error',
@@ -88,10 +114,10 @@ describe('GlobalExceptionFilter', () => {
       { code: 'P2025', clientVersion: 'test' },
     );
 
-    filter.catch(exception, mockHost as ArgumentsHost);
+    filter.catch(exception, mockHost);
 
-    expect(mockResponse.status).toHaveBeenCalledWith(HttpStatus.NOT_FOUND);
-    expect(mockResponse.json).toHaveBeenCalledWith({
+    expect(statusMock).toHaveBeenCalledWith(HttpStatus.NOT_FOUND);
+    expect(jsonMock).toHaveBeenCalledWith({
       statusCode: HttpStatus.NOT_FOUND,
       message: 'Resource not found',
       error: 'Not Found',
@@ -104,8 +130,8 @@ describe('GlobalExceptionFilter', () => {
 
     filter.catch(exception, mockHost);
 
-    expect(mockResponse.status).toHaveBeenCalledWith(500);
-    expect(mockResponse.json).toHaveBeenCalledWith({
+    expect(statusMock).toHaveBeenCalledWith(500);
+    expect(jsonMock).toHaveBeenCalledWith({
       statusCode: 500,
       message: 'Internal server error',
       error: 'Internal Server Error',

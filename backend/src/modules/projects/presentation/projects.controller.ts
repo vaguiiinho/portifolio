@@ -14,7 +14,6 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
-import type { File as MulterFile } from 'multer';
 import { CreateProject } from '../application/create-project';
 import { ListProjects } from '../application/list-projects';
 import { FindProject } from '../application/find-project';
@@ -29,7 +28,10 @@ import { toProjectResponse } from './mappers/project-response.mapper';
 
 const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
 const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
-type ProjectFiles = { videoFile?: MulterFile[]; imageFile?: MulterFile[] };
+type ProjectFiles = {
+  videoFile?: Express.Multer.File[];
+  imageFile?: Express.Multer.File[];
+};
 
 @Controller('projects')
 export class ProjectsController {
@@ -48,62 +50,72 @@ export class ProjectsController {
 
   @Get(':id')
   async findById(@Param('id') id: string) {
-    return toProjectResponse(await this.findProject.execute(id));
+    return toProjectResponse(await this.findProject.execute({ id }));
   }
 
   @Post()
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(UserRole.administrador)
   @UseInterceptors(
-    FileFieldsInterceptor([
-      { name: 'videoFile', maxCount: 1 },
-      { name: 'imageFile', maxCount: 1 },
-    ], {
-      limits: {
-        fileSize: MAX_VIDEO_SIZE,
+    FileFieldsInterceptor(
+      [
+        { name: 'videoFile', maxCount: 1 },
+        { name: 'imageFile', maxCount: 1 },
+      ],
+      {
+        limits: {
+          fileSize: MAX_VIDEO_SIZE,
+        },
       },
-    }),
+    ),
   )
   @HttpCode(HttpStatus.CREATED)
   async create(
     @Body() dto: CreateProjectDto,
     @UploadedFiles() files?: ProjectFiles,
   ) {
-    return toProjectResponse(await this.createProject.execute({
-      ...dto,
-      localizedContent: dto.localizedContent as never,
-      captions: dto.captions as never,
-      videoUrl: this.resolveVideoUrl(dto.videoUrl, files?.videoFile?.[0]),
-      imageUrl: this.resolveImageUrl(dto.imageUrl, files?.imageFile?.[0]),
-    }));
+    return toProjectResponse(
+      await this.createProject.execute({
+        ...dto,
+        localizedContent: dto.localizedContent as never,
+        captions: dto.captions,
+        videoUrl: this.resolveVideoUrl(dto.videoUrl, files?.videoFile?.[0]),
+        imageUrl: this.resolveImageUrl(dto.imageUrl, files?.imageFile?.[0]),
+      }),
+    );
   }
 
   @Put(':id')
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(UserRole.administrador)
   @UseInterceptors(
-    FileFieldsInterceptor([
-      { name: 'videoFile', maxCount: 1 },
-      { name: 'imageFile', maxCount: 1 },
-    ], {
-      limits: {
-        fileSize: MAX_VIDEO_SIZE,
+    FileFieldsInterceptor(
+      [
+        { name: 'videoFile', maxCount: 1 },
+        { name: 'imageFile', maxCount: 1 },
+      ],
+      {
+        limits: {
+          fileSize: MAX_VIDEO_SIZE,
+        },
       },
-    }),
+    ),
   )
   async update(
     @Param('id') id: string,
     @Body() dto: UpdateProjectDto,
     @UploadedFiles() files?: ProjectFiles,
   ) {
-    return toProjectResponse(await this.updateProject.execute({
-      id,
-      ...dto,
-      localizedContent: dto.localizedContent as never,
-      captions: dto.captions as never,
-      videoUrl: this.resolveVideoUrl(dto.videoUrl, files?.videoFile?.[0]),
-      imageUrl: this.resolveImageUrl(dto.imageUrl, files?.imageFile?.[0]),
-    }));
+    return toProjectResponse(
+      await this.updateProject.execute({
+        id,
+        ...dto,
+        localizedContent: dto.localizedContent as never,
+        captions: dto.captions,
+        videoUrl: this.resolveVideoUrl(dto.videoUrl, files?.videoFile?.[0]),
+        imageUrl: this.resolveImageUrl(dto.imageUrl, files?.imageFile?.[0]),
+      }),
+    );
   }
 
   @Delete(':id')
@@ -111,12 +123,12 @@ export class ProjectsController {
   @Roles(UserRole.administrador)
   @HttpCode(HttpStatus.NO_CONTENT)
   async delete(@Param('id') id: string) {
-    return this.deleteProject.execute(id);
+    return this.deleteProject.execute({ id });
   }
 
   private resolveVideoUrl(
     videoUrl?: string,
-    videoFile?: MulterFile,
+    videoFile?: Express.Multer.File,
   ): string | undefined {
     if (videoFile) {
       if (!videoFile.mimetype.startsWith('video/')) {
@@ -131,7 +143,7 @@ export class ProjectsController {
 
   private resolveImageUrl(
     imageUrl?: string,
-    imageFile?: MulterFile,
+    imageFile?: Express.Multer.File,
   ): string | undefined {
     if (!imageFile) return imageUrl;
     if (!imageFile.mimetype.startsWith('image/')) {

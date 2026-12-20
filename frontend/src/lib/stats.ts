@@ -1,39 +1,40 @@
-import { fetchFromApi } from './api-base-url'
-import type { ApiStats } from "./api"
+import { fetchStats } from "./api/stats"
+import type { ApiStats } from "./api/types"
+import type { Locale } from "./locale"
 
 export interface HeroStat {
   value: string
   label: string
 }
 
-function mapHeroStats(data: ApiStats): HeroStat[] {
+const YEARS_OF_EXPERIENCE = 5
+
+const heroStatLabels = {
+  pt: { cases: "Cases publicados", visits: "Visitas rastreadas", experience: "Anos de experiência" },
+  en: { cases: "Published cases", visits: "Tracked visits", experience: "Years of experience" },
+} as const satisfies Record<Locale, Record<string, string>>
+
+const numberFormatter = (locale: Locale) => new Intl.NumberFormat(locale === "en" ? "en-US" : "pt-BR")
+
+export function mapHeroStats(data: ApiStats | null, locale: Locale): HeroStat[] {
+  const labels = heroStatLabels[locale]
+  const experience = { value: `${YEARS_OF_EXPERIENCE}+`, label: labels.experience }
+
+  // Without live data we only show what is known to be true, never placeholder numbers.
+  if (!data) return [experience]
+
+  const format = numberFormatter(locale)
   return [
-    { value: `${data.projectsCount}+`, label: "Cases publicados" },
-    { value: `${data.visitors}+`, label: "Visitas rastreadas" },
-    { value: "5+", label: "Anos de experiência" },
+    { value: format.format(data.projectsCount), label: labels.cases },
+    { value: format.format(data.visitors), label: labels.visits },
+    experience,
   ]
 }
 
-export async function fetchHeroStats(): Promise<HeroStat[]> {
+export async function fetchHeroStats(locale: Locale): Promise<HeroStat[]> {
   try {
-    const response = await fetchFromApi('/stats', {
-      cache: "no-store",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-
-    if (!response.ok) {
-      throw new Error(`Request failed with status ${response.status}`)
-    }
-
-    const data = (await response.json()) as ApiStats
-    return mapHeroStats(data)
+    return mapHeroStats(await fetchStats(), locale)
   } catch {
-    return [
-      { value: "5+", label: "Anos de experiência" },
-      { value: "50+", label: "Projetos entregues" },
-      { value: "30+", label: "Clientes atendidos" },
-    ]
+    return mapHeroStats(null, locale)
   }
 }

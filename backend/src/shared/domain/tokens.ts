@@ -6,3 +6,4 @@ export const CONTACT_REPOSITORY = Symbol('IContactRepository');
 export const CONFIG_REPOSITORY = Symbol('IConfigRepository');
 export const STATS_REPOSITORY = Symbol('IStatsRepository');
 export const ID_GENERATOR = Symbol('IIdGenerator');
+export const PUBLISHED_PROJECTS_COUNTER = Symbol('IPublishedProjectsCounter');

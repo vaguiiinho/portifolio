@@ -1,16 +1,12 @@
-import { Injectable, Inject } from '@nestjs/common';
 import type { IProjectRepository } from '../domain/repositories/i-project-repository';
-import { PROJECT_REPOSITORY } from '../../../shared/domain/tokens';
 import { ProjectResult, toProjectResult } from './project-result';
 
-@Injectable()
-export class ListProjects {
-  constructor(
-    @Inject(PROJECT_REPOSITORY)
-    private readonly projectRepository: IProjectRepository,
-  ) {}
+export type ListProjectsOutput = ProjectResult[];
 
-  async execute(): Promise<ProjectResult[]> {
+export class ListProjects {
+  constructor(private readonly projectRepository: IProjectRepository) {}
+
+  async execute(): Promise<ListProjectsOutput> {
     return (await this.projectRepository.findAll()).map(toProjectResult);
   }
 }

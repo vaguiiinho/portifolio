@@ -1,82 +1,51 @@
 import { Stats } from './stats';
+import { CounterIncrement, StatsEventKey } from '../value-objects';
 
 describe('Stats', () => {
-  const mockId = '1';
-  const mockProjectsCount = 5;
-  const mockVisitors = 100;
-  const mockUpdatedAt = new Date();
+  const updatedAt = new Date('2026-01-01T00:00:00.000Z');
 
-  let stats: Stats;
+  it('creates a valid snapshot', () => {
+    const stats = new Stats('1', 10, updatedAt, { 'page:home': 2 });
 
-  beforeEach(() => {
-    stats = new Stats(mockId, mockProjectsCount, mockVisitors, mockUpdatedAt, {
-      'page:home': 3,
-    });
+    expect(stats.id).toBe('1');
+    expect(stats.visitors).toBe(10);
+    expect(stats.events).toEqual({ 'page:home': 2 });
   });
 
-  it('should create stats with correct properties', () => {
-    expect(stats.id).toBe(mockId);
-    expect(stats.projectsCount).toBe(mockProjectsCount);
-    expect(stats.visitors).toBe(mockVisitors);
-    expect(stats.updatedAt).toBe(mockUpdatedAt);
+  it('rejects empty ids and invalid counters', () => {
+    expect(() => new Stats(' ', 0, updatedAt)).toThrow();
+    expect(() => new Stats('1', -1, updatedAt)).toThrow();
+    expect(() => new Stats('1', 0, updatedAt, { bad: -2 })).toThrow();
   });
 
-  it('should increment projects count', () => {
-    stats.incrementProjectsCount();
-    expect(stats.projectsCount).toBe(mockProjectsCount + 1);
-    expect(stats.updatedAt.getTime()).toBeGreaterThan(mockUpdatedAt.getTime());
+  it('registers a visit', () => {
+    const stats = new Stats('1', 10, updatedAt);
+    stats.registerVisit();
+
+    expect(stats.visitors).toBe(11);
+    expect(stats.updatedAt.getTime()).toBeGreaterThan(updatedAt.getTime());
   });
 
-  it('should decrement projects count', () => {
-    stats.decrementProjectsCount();
-    expect(stats.projectsCount).toBe(mockProjectsCount - 1);
+  it('corrects visitors with validation', () => {
+    const stats = new Stats('1', 10, updatedAt);
+    stats.correctVisitors(42);
+
+    expect(stats.visitors).toBe(42);
+    expect(() => stats.correctVisitors(-1)).toThrow();
   });
 
-  it('should not decrement below zero', () => {
-    const zeroStats = new Stats('2', 0, 0, new Date());
-    zeroStats.decrementProjectsCount();
-    expect(zeroStats.projectsCount).toBe(0);
+  it('tracks events by key and increment', () => {
+    const stats = new Stats('1', 0, updatedAt, { 'cta:x': 1 });
+    stats.trackEvent(StatsEventKey.create('cta:x'), CounterIncrement.create(2));
+    stats.trackEvent(StatsEventKey.create('page:home'));
+
+    expect(stats.events).toEqual({ 'cta:x': 3, 'page:home': 1 });
   });
 
-  it('should increment visitors', () => {
-    stats.incrementVisitors();
-    expect(stats.visitors).toBe(mockVisitors + 1);
-    expect(stats.updatedAt.getTime()).toBeGreaterThan(mockUpdatedAt.getTime());
-  });
+  it('does not expose mutable events', () => {
+    const stats = new Stats('1', 0, updatedAt, { a: 1 });
+    stats.events.a = 99;
 
-  it('should update projects count', () => {
-    const newCount = 10;
-    stats.updateProjectsCount(newCount);
-    expect(stats.projectsCount).toBe(newCount);
-    expect(stats.updatedAt.getTime()).toBeGreaterThan(mockUpdatedAt.getTime());
-  });
-
-  it('should update visitors', () => {
-    const newCount = 200;
-    stats.updateVisitors(newCount);
-    expect(stats.visitors).toBe(newCount);
-    expect(stats.updatedAt.getTime()).toBeGreaterThan(mockUpdatedAt.getTime());
-  });
-
-  it('should track custom events', () => {
-    stats.trackEvent('cta:contact');
-    stats.trackEvent('cta:contact', 2);
-
-    expect(stats.events['cta:contact']).toBe(3);
-    expect(stats.updatedAt.getTime()).toBeGreaterThan(mockUpdatedAt.getTime());
-  });
-
-  it('should ignore empty event keys', () => {
-    stats.trackEvent('   ');
-    expect(stats.events).toEqual({ 'page:home': 3 });
-  });
-
-  it('should reject negative counters and invalid event increments', () => {
-    expect(() => new Stats('3', -1, 0, new Date())).toThrow(
-      'Projects count must be a non-negative integer',
-    );
-    expect(() => stats.trackEvent('page:home', 0)).toThrow(
-      'Event increment must be a positive integer',
-    );
+    expect(stats.events.a).toBe(1);
   });
 });

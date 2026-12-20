@@ -31,6 +31,7 @@ export type ProjectMinAggregateOutputType = {
   githubUrl: string | null
   liveUrl: string | null
   videoUrl: string | null
+  imageUrl: string | null
   problemTitle: string | null
   problemDescription: string | null
   solutionTitle: string | null
@@ -49,6 +50,7 @@ export type ProjectMaxAggregateOutputType = {
   githubUrl: string | null
   liveUrl: string | null
   videoUrl: string | null
+  imageUrl: string | null
   problemTitle: string | null
   problemDescription: string | null
   solutionTitle: string | null
@@ -68,6 +70,7 @@ export type ProjectCountAggregateOutputType = {
   githubUrl: number
   liveUrl: number
   videoUrl: number
+  imageUrl: number
   problemTitle: number
   problemDescription: number
   solutionTitle: number
@@ -90,6 +93,7 @@ export type ProjectMinAggregateInputType = {
   githubUrl?: true
   liveUrl?: true
   videoUrl?: true
+  imageUrl?: true
   problemTitle?: true
   problemDescription?: true
   solutionTitle?: true
@@ -108,6 +112,7 @@ export type ProjectMaxAggregateInputType = {
   githubUrl?: true
   liveUrl?: true
   videoUrl?: true
+  imageUrl?: true
   problemTitle?: true
   problemDescription?: true
   solutionTitle?: true
@@ -127,6 +132,7 @@ export type ProjectCountAggregateInputType = {
   githubUrl?: true
   liveUrl?: true
   videoUrl?: true
+  imageUrl?: true
   problemTitle?: true
   problemDescription?: true
   solutionTitle?: true
@@ -221,6 +227,7 @@ export type ProjectGroupByOutputType = {
   githubUrl: string | null
   liveUrl: string | null
   videoUrl: string | null
+  imageUrl: string | null
   problemTitle: string | null
   problemDescription: string | null
   solutionTitle: string | null
@@ -263,6 +270,7 @@ export type ProjectWhereInput = {
   githubUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   videoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   problemTitle?: Prisma.StringNullableFilter<"Project"> | string | null
   problemDescription?: Prisma.StringNullableFilter<"Project"> | string | null
   solutionTitle?: Prisma.StringNullableFilter<"Project"> | string | null
@@ -284,6 +292,7 @@ export type ProjectOrderByWithRelationInput = {
   githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   videoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   problemTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   problemDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   solutionTitle?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -308,6 +317,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   githubUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   videoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   problemTitle?: Prisma.StringNullableFilter<"Project"> | string | null
   problemDescription?: Prisma.StringNullableFilter<"Project"> | string | null
   solutionTitle?: Prisma.StringNullableFilter<"Project"> | string | null
@@ -329,6 +339,7 @@ export type ProjectOrderByWithAggregationInput = {
   githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   videoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   problemTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   problemDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   solutionTitle?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -356,6 +367,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   githubUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   videoUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   problemTitle?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   problemDescription?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   solutionTitle?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
@@ -377,6 +389,7 @@ export type ProjectCreateInput = {
   githubUrl?: string | null
   liveUrl?: string | null
   videoUrl?: string | null
+  imageUrl?: string | null
   problemTitle?: string | null
   problemDescription?: string | null
   solutionTitle?: string | null
@@ -398,6 +411,7 @@ export type ProjectUncheckedCreateInput = {
   githubUrl?: string | null
   liveUrl?: string | null
   videoUrl?: string | null
+  imageUrl?: string | null
   problemTitle?: string | null
   problemDescription?: string | null
   solutionTitle?: string | null
@@ -419,6 +433,7 @@ export type ProjectUpdateInput = {
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   solutionTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -440,6 +455,7 @@ export type ProjectUncheckedUpdateInput = {
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   solutionTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -461,6 +477,7 @@ export type ProjectCreateManyInput = {
   githubUrl?: string | null
   liveUrl?: string | null
   videoUrl?: string | null
+  imageUrl?: string | null
   problemTitle?: string | null
   problemDescription?: string | null
   solutionTitle?: string | null
@@ -482,6 +499,7 @@ export type ProjectUpdateManyMutationInput = {
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   solutionTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -503,6 +521,7 @@ export type ProjectUncheckedUpdateManyInput = {
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   problemDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   solutionTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -532,6 +551,7 @@ export type ProjectCountOrderByAggregateInput = {
   githubUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   problemTitle?: Prisma.SortOrder
   problemDescription?: Prisma.SortOrder
   solutionTitle?: Prisma.SortOrder
@@ -552,6 +572,7 @@ export type ProjectMaxOrderByAggregateInput = {
   githubUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   problemTitle?: Prisma.SortOrder
   problemDescription?: Prisma.SortOrder
   solutionTitle?: Prisma.SortOrder
@@ -570,6 +591,7 @@ export type ProjectMinOrderByAggregateInput = {
   githubUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   problemTitle?: Prisma.SortOrder
   problemDescription?: Prisma.SortOrder
   solutionTitle?: Prisma.SortOrder
@@ -616,6 +638,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   githubUrl?: boolean
   liveUrl?: boolean
   videoUrl?: boolean
+  imageUrl?: boolean
   problemTitle?: boolean
   problemDescription?: boolean
   solutionTitle?: boolean
@@ -637,6 +660,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   githubUrl?: boolean
   liveUrl?: boolean
   videoUrl?: boolean
+  imageUrl?: boolean
   problemTitle?: boolean
   problemDescription?: boolean
   solutionTitle?: boolean
@@ -658,6 +682,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   githubUrl?: boolean
   liveUrl?: boolean
   videoUrl?: boolean
+  imageUrl?: boolean
   problemTitle?: boolean
   problemDescription?: boolean
   solutionTitle?: boolean
@@ -679,6 +704,7 @@ export type ProjectSelectScalar = {
   githubUrl?: boolean
   liveUrl?: boolean
   videoUrl?: boolean
+  imageUrl?: boolean
   problemTitle?: boolean
   problemDescription?: boolean
   solutionTitle?: boolean
@@ -692,7 +718,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "techStack" | "githubUrl" | "liveUrl" | "videoUrl" | "problemTitle" | "problemDescription" | "solutionTitle" | "solutionDescription" | "resultTitle" | "resultDescription" | "localizedContent" | "captions" | "featured" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "techStack" | "githubUrl" | "liveUrl" | "videoUrl" | "imageUrl" | "problemTitle" | "problemDescription" | "solutionTitle" | "solutionDescription" | "resultTitle" | "resultDescription" | "localizedContent" | "captions" | "featured" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
@@ -705,6 +731,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     githubUrl: string | null
     liveUrl: string | null
     videoUrl: string | null
+    imageUrl: string | null
     problemTitle: string | null
     problemDescription: string | null
     solutionTitle: string | null
@@ -1146,6 +1173,7 @@ export interface ProjectFieldRefs {
   readonly githubUrl: Prisma.FieldRef<"Project", 'String'>
   readonly liveUrl: Prisma.FieldRef<"Project", 'String'>
   readonly videoUrl: Prisma.FieldRef<"Project", 'String'>
+  readonly imageUrl: Prisma.FieldRef<"Project", 'String'>
   readonly problemTitle: Prisma.FieldRef<"Project", 'String'>
   readonly problemDescription: Prisma.FieldRef<"Project", 'String'>
   readonly solutionTitle: Prisma.FieldRef<"Project", 'String'>

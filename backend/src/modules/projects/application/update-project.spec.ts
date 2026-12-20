@@ -1,6 +1,4 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { UpdateProject } from './update-project';
-import { PROJECT_REPOSITORY } from '../../../shared/domain/tokens';
 import { Project } from '../domain/entities/project';
 import { IProjectRepository } from '../domain/repositories/i-project-repository';
 
@@ -8,7 +6,7 @@ describe('UpdateProject', () => {
   let service: UpdateProject;
   let mockRepository: jest.Mocked<IProjectRepository>;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     const mockRepo = {
       findAll: jest.fn(),
       findById: jest.fn(),
@@ -17,18 +15,8 @@ describe('UpdateProject', () => {
       delete: jest.fn(),
     };
 
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        UpdateProject,
-        {
-          provide: PROJECT_REPOSITORY,
-          useValue: mockRepo,
-        },
-      ],
-    }).compile();
-
-    service = module.get<UpdateProject>(UpdateProject);
-    mockRepository = module.get(PROJECT_REPOSITORY);
+    service = new UpdateProject(mockRepo);
+    mockRepository = mockRepo;
   });
 
   it('should be defined', () => {
@@ -129,7 +117,9 @@ describe('UpdateProject', () => {
     const imageUrl = '/uploads/projects/new-cover.webp';
 
     mockRepository.findById.mockResolvedValue(existingProject);
-    mockRepository.update.mockImplementation(async (project) => project);
+    mockRepository.update.mockImplementation((project) =>
+      Promise.resolve(project),
+    );
 
     const result = await service.execute({ id: '1', imageUrl });
 
