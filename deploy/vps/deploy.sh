@@ -35,7 +35,7 @@ fi
 
 # --- 2. imagens --------------------------------------------------------------------------------------------------
 log "Baixando as imagens ${VERSION}"
-APP_VERSION="$VERSION" docker compose pull api web
+APP_VERSION="$VERSION" docker compose pull -q api web
 
 # --- 3. backup do banco ------------------------------------------------------------------------------------------
 if [ "$(docker inspect -f '{{.State.Running}}' portfolio-postgres 2>/dev/null || true)" = "true" ]; then
@@ -52,6 +52,16 @@ else
   log "Postgres não está rodando: backup pulado (primeiro deploy?)"
 fi
 
+# Container antigo sem volume em /app/uploads: os arquivos sumiriam ao recriá-lo. Salva aqui e restaura no passo 4.
+uploads_backup=""
+if docker container inspect portfolio-api >/dev/null 2>&1 &&
+  ! docker inspect -f '{{range .Mounts}}{{println .Destination}}{{end}}' portfolio-api | grep -qx /app/uploads; then
+  mkdir -p backups
+  uploads_backup="backups/uploads-$(date -u +%Y%m%dT%H%M%SZ)-antes-de-${VERSION}.tar"
+  log "Backup dos uploads em ${uploads_backup}"
+  docker cp portfolio-api:/app/uploads - > "$uploads_backup"
+fi
+
 # --- 4. sobe a versão nova ---------------------------------------------------------------------------------------
 if grep -q '^APP_VERSION=' .env; then
   sed -i "s/^APP_VERSION=.*/APP_VERSION=${VERSION}/" .env
@@ -64,7 +74,14 @@ if ! docker compose up -d --wait --wait-timeout 300; then
   echo "Deploy falhou: containers não ficaram saudáveis." >&2
   docker compose ps >&2 || true
   docker compose logs --tail 80 api web >&2 || true
+  [ -z "$uploads_backup" ] || echo "Uploads antigos salvos em ${uploads_backup}" >&2
   exit 1
+fi
+
+if [ -n "$uploads_backup" ]; then
+  log "Restaurando os uploads no volume"
+  docker cp -a - portfolio-api:/app < "$uploads_backup"
+  docker compose exec -T api ls -A uploads | wc -l
 fi
 
 docker compose ps
