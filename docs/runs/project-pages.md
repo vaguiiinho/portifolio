@@ -13,7 +13,7 @@ Branch: `feat/project-pages` · Data: 2026-12-25 · Spec: `docs/specs/project-pa
 - `frontend/Dockerfile`: `.next` pertence ao usuário `node`, para gravar o cache de imagens.
 
 ## Estado final
-- Backend: 40 suítes / 162 testes, eslint, typecheck e build PASS.
+- Backend: 40 suítes / 162 testes, 12 e2e de auth e projetos, eslint, typecheck e build PASS.
 - Frontend: eslint, `tsc` e build PASS (sem testes automatizados).
 - Migração aplicada em Postgres 17 com dados no schema antigo (acentos, títulos repetidos, só símbolos); sem diferença para o `schema.prisma`.
 - Telas conferidas em 360px e 1280px.

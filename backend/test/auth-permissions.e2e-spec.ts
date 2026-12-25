@@ -25,6 +25,7 @@ import {
 } from '../src/shared/domain/tokens';
 import type { IIdGenerator } from '../src/shared/domain/services/i-id-generator';
 import { FindProject } from '../src/modules/projects/application/find-project';
+import { FindProjectBySlug } from '../src/modules/projects/application/find-project-by-slug';
 import { Login } from '../src/modules/auth/application/login';
 import { CreateUser } from '../src/modules/auth/application/create-user';
 import { CreateProject } from '../src/modules/projects/application/create-project';
@@ -317,6 +318,11 @@ describe('Auth and permissions e2e', () => {
           inject: [PROJECT_REPOSITORY],
         },
         {
+          provide: FindProjectBySlug,
+          useFactory: (repo: IProjectRepository) => new FindProjectBySlug(repo),
+          inject: [PROJECT_REPOSITORY],
+        },
+        {
           provide: FindProject,
           useFactory: (repo: IProjectRepository) => new FindProject(repo),
           inject: [PROJECT_REPOSITORY],
@@ -444,6 +450,19 @@ describe('Auth and permissions e2e', () => {
         'cta:contact'
       ],
     ).toBe(3);
+  });
+
+  it('serves a project by its public slug and 404s unknown slugs', async () => {
+    const server = app.getHttpServer();
+    const list = await request(server).get('/projects').expect(200);
+    const [project] = list.body as { id: string; slug: string }[];
+
+    const found = await request(server)
+      .get(`/projects/slug/${project.slug}`)
+      .expect(200);
+    expect(found.body).toMatchObject({ id: project.id, slug: project.slug });
+
+    await request(server).get('/projects/slug/nao-existe').expect(404);
   });
 
   it('authenticates and resolves the current user', async () => {
