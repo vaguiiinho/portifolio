@@ -155,6 +155,11 @@ class InMemoryProjectRepository implements IProjectRepository {
     return Promise.resolve(this.projects.get(id) ?? null);
   }
 
+  findBySlug(slug: string): Promise<Project | null> {
+    const projects = [...this.projects.values()];
+    return Promise.resolve(projects.find((p) => p.slug === slug) ?? null);
+  }
+
   create(project: Project): Promise<Project> {
     this.projects.set(project.id, project);
     return Promise.resolve(project);

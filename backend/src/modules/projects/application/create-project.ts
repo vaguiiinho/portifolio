@@ -1,4 +1,5 @@
 import { Project } from '../domain/entities/project';
+import { ProjectSlug } from '../domain/value-objects';
 import type {
   ProjectCaptions,
   ProjectLocalizedContent,
@@ -37,6 +38,7 @@ export class CreateProject {
   async execute(input: CreateProjectInput): Promise<CreateProjectOutput> {
     const id = this.idGenerator.generate();
     const createdAt = new Date();
+    const slug = await this.availableSlug(input.title);
 
     const project = new Project(
       id,
@@ -57,8 +59,22 @@ export class CreateProject {
       input.localizedContent,
       input.captions,
       input.imageUrl,
+      slug.value,
     );
 
     return toProjectResult(await this.projectRepository.create(project));
+  }
+
+  private async availableSlug(title: string): Promise<ProjectSlug> {
+    const base = ProjectSlug.fromTitle(title);
+    let slug = base;
+    for (
+      let suffix = 2;
+      await this.projectRepository.findBySlug(slug.value);
+      suffix++
+    ) {
+      slug = base.withSuffix(suffix);
+    }
+    return slug;
   }
 }

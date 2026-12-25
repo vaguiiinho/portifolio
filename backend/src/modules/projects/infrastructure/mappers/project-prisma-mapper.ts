@@ -33,12 +33,14 @@ export class ProjectPrismaMapper {
       ).localizedContent,
       (project as PrismaProject & { captions?: ProjectCaptions }).captions,
       project.imageUrl ?? undefined,
+      project.slug,
     );
   }
 
   static toPersistence(project: Project) {
     return {
       id: project.id,
+      slug: project.slug,
       title: project.title,
       description: project.description,
       techStack: project.techStack,

@@ -23,6 +23,11 @@ export class ProjectPrismaRepository implements IProjectRepository {
     return project ? ProjectPrismaMapper.toDomain(project) : null;
   }
 
+  async findBySlug(slug: string): Promise<Project | null> {
+    const project = await this.prisma.project.findUnique({ where: { slug } });
+    return project ? ProjectPrismaMapper.toDomain(project) : null;
+  }
+
   async create(project: Project): Promise<Project> {
     const videoUrl = await this.persistVideoReference(project.videoUrl);
     const imageUrl = await this.persistImageReference(project.imageUrl);

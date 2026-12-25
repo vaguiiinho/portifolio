@@ -6,6 +6,7 @@ import {
 
 export interface ProjectResult {
   id: string;
+  slug: string;
   title: string;
   description: string;
   techStack: string[];
@@ -28,6 +29,7 @@ export interface ProjectResult {
 export function toProjectResult(project: Project): ProjectResult {
   return {
     id: project.id,
+    slug: project.slug,
     title: project.title,
     description: project.description,
     techStack: project.techStack,

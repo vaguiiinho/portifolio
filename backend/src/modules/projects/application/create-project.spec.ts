@@ -12,6 +12,7 @@ describe('CreateProject', () => {
       create: jest.fn(),
       findAll: jest.fn(),
       findById: jest.fn(),
+      findBySlug: jest.fn(),
       update: jest.fn(),
       delete: jest.fn(),
     };
@@ -57,6 +58,38 @@ describe('CreateProject', () => {
     expect(result.title).toBe(input.title);
     expect(result.featured).toBe(true);
     expect(result.imageUrl).toBe(input.imageUrl);
+  });
+
+  it('should derive a slug and add a suffix when it is taken', async () => {
+    const taken = new Project(
+      '1',
+      'Loja',
+      'Description',
+      ['Tech'],
+      '',
+      '',
+      new Date(),
+    );
+    mockRepository.findBySlug
+      .mockResolvedValueOnce(taken)
+      .mockResolvedValueOnce(taken)
+      .mockResolvedValueOnce(null);
+    mockRepository.create.mockImplementation((project) =>
+      Promise.resolve(project),
+    );
+
+    const result = await service.execute({
+      title: 'Loja',
+      description: 'Description',
+      techStack: ['Tech'],
+    });
+
+    expect(mockRepository.findBySlug.mock.calls).toEqual([
+      ['loja'],
+      ['loja-2'],
+      ['loja-3'],
+    ]);
+    expect(result.slug).toBe('loja-3');
   });
 
   it('should create project with empty urls if not provided', async () => {

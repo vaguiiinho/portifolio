@@ -17,6 +17,7 @@ import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { CreateProject } from '../application/create-project';
 import { ListProjects } from '../application/list-projects';
 import { FindProject } from '../application/find-project';
+import { FindProjectBySlug } from '../application/find-project-by-slug';
 import { UpdateProject } from '../application/update-project';
 import { DeleteProject } from '../application/delete-project';
 import { CreateProjectDto, UpdateProjectDto } from './dtos';
@@ -39,6 +40,7 @@ export class ProjectsController {
     private readonly createProject: CreateProject,
     private readonly listProjects: ListProjects,
     private readonly findProject: FindProject,
+    private readonly findProjectBySlug: FindProjectBySlug,
     private readonly updateProject: UpdateProject,
     private readonly deleteProject: DeleteProject,
   ) {}
@@ -46,6 +48,11 @@ export class ProjectsController {
   @Get()
   async list() {
     return (await this.listProjects.execute()).map(toProjectResponse);
+  }
+
+  @Get('slug/:slug')
+  async findBySlug(@Param('slug') slug: string) {
+    return toProjectResponse(await this.findProjectBySlug.execute({ slug }));
   }
 
   @Get(':id')

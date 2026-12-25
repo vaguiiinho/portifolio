@@ -5,6 +5,7 @@ import { ListProjects } from './application/list-projects';
 import { UpdateProject } from './application/update-project';
 import { DeleteProject } from './application/delete-project';
 import { FindProject } from './application/find-project';
+import { FindProjectBySlug } from './application/find-project-by-slug';
 import { ProjectPrismaRepository } from './infrastructure/repositories/project-prisma-repository';
 import { AuthModule } from '../auth/auth.module';
 import { IdentifiersModule } from '../../shared/infrastructure';
@@ -30,6 +31,11 @@ import type { IIdGenerator } from '../../shared/domain/services/i-id-generator';
     {
       provide: FindProject,
       useFactory: (repo: IProjectRepository) => new FindProject(repo),
+      inject: [PROJECT_REPOSITORY],
+    },
+    {
+      provide: FindProjectBySlug,
+      useFactory: (repo: IProjectRepository) => new FindProjectBySlug(repo),
       inject: [PROJECT_REPOSITORY],
     },
     {

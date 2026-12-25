@@ -72,6 +72,9 @@ describe('ProjectPrismaRepository (Integration)', () => {
     expect(created.title).toBe('Test Project');
     expect(created.imageUrl).toBe('https://images.example.com/project.webp');
 
+    const foundBySlug = await repository.findBySlug('test-project');
+    expect(foundBySlug?.id).toBe('1');
+
     const found = await repository.findById('1');
     expect(found).toBeTruthy();
     expect(found!.title).toBe('Test Project');
