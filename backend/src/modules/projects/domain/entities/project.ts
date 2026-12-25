@@ -1,4 +1,4 @@
-import { ProjectUrl, TechStack } from '../value-objects';
+import { ProjectSlug, ProjectUrl, TechStack } from '../value-objects';
 
 export interface ProjectDetails {
   title?: string;
@@ -41,6 +41,8 @@ export interface ProjectCaptions {
 
 export class Project {
   private _id: string;
+  /** Definido na criação e estável: mudar o título não quebra links. */
+  private readonly _slug: ProjectSlug;
   private _title: string;
   private _description: string;
   private _techStack: string[];
@@ -78,9 +80,14 @@ export class Project {
     localizedContent?: ProjectLocalizedContent,
     captions?: ProjectCaptions,
     imageUrl?: string,
+    slug?: string,
   ) {
     this._id = this.required(id, 'Project id');
     this._title = this.required(title, 'Project title');
+    this._slug =
+      slug === undefined
+        ? ProjectSlug.fromTitle(title)
+        : ProjectSlug.create(slug);
     this._description = this.required(description, 'Project description');
     this._techStack = this.normalizeTechStack(techStack);
     this._githubUrl = ProjectUrl.external(githubUrl);
@@ -101,6 +108,10 @@ export class Project {
 
   get id(): string {
     return this._id;
+  }
+
+  get slug(): string {
+    return this._slug.value;
   }
 
   get title(): string {
@@ -272,6 +283,7 @@ export class Project {
   toJSON() {
     return {
       id: this.id,
+      slug: this.slug,
       title: this.title,
       description: this.description,
       techStack: this.techStack,

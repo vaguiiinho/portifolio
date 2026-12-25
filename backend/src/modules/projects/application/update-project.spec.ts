@@ -10,6 +10,7 @@ describe('UpdateProject', () => {
     const mockRepo = {
       findAll: jest.fn(),
       findById: jest.fn(),
+      findBySlug: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
       delete: jest.fn(),
@@ -102,6 +103,20 @@ describe('UpdateProject', () => {
     expect(result.description).toBe('Desc');
     expect(result.techStack).toEqual(['Tech']);
     expect(result.featured).toBe(true);
+  });
+
+  it('should keep the slug when the title changes', async () => {
+    mockRepository.findById.mockResolvedValue(
+      new Project('1', 'Loja', 'Desc', ['Tech'], '', '', new Date()),
+    );
+    mockRepository.update.mockImplementation((project) =>
+      Promise.resolve(project),
+    );
+
+    const result = await service.execute({ id: '1', title: 'Novo Nome' });
+
+    expect(result.title).toBe('Novo Nome');
+    expect(result.slug).toBe('loja');
   });
 
   it('should update and return the project cover image', async () => {

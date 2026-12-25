@@ -6,9 +6,9 @@ export * from "./api/config"
 export * from "./api/stats"
 export * from "./api/contact"
 
-import { getApiBaseUrl } from "./api-base-url"
+import { getPublicApiBaseUrl } from "./api-base-url"
 
 export function resolveMediaUrl(value?: string | null) {
   if (!value || value.startsWith("http://") || value.startsWith("https://") || value.startsWith("data:")) return value ?? undefined
-  return value.startsWith("/uploads/") ? `${getApiBaseUrl()}${value}` : value
+  return value.startsWith("/uploads/") ? `${getPublicApiBaseUrl()}${value}` : value
 }

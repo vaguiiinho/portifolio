@@ -13,6 +13,7 @@ export interface ProjectCaseContent {
 
 export interface ApiProject {
   id: string
+  slug: string
   title: string
   description: string
   techStack: string[]

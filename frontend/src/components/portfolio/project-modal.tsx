@@ -7,6 +7,7 @@ import { RemoveScroll } from "react-remove-scroll"
 import { Button } from "@/components/ui/button"
 import { Badge } from "./badge"
 import type { Project } from "./project-card"
+import { ProjectVideo } from "./project-video"
 import { getProjectsContent } from "@/lib/content/localized"
 import { resolveMediaUrl } from "@/lib/api"
 import type { Locale } from "@/lib/locale"
@@ -109,12 +110,7 @@ export function ProjectModal({ project, onClose, onEdit, onDelete, canManage = f
                       <Play className="h-4 w-4 text-accent" />
                       <h3 className="font-semibold">{locale === "en" ? "Presentation video" : "Vídeo de apresentação"}</h3>
                     </div>
-                    <div className="overflow-hidden rounded-2xl border border-border bg-black">
-                      <video controls preload="metadata" className="aspect-video w-full" src={resolveMediaUrl(project.videoUrl)}>
-                        {project.captions?.pt && <track kind="subtitles" srcLang="pt-BR" label="Português" src={resolveMediaUrl(project.captions.pt)} default={locale === "pt"} />}
-                        {project.captions?.en && <track kind="subtitles" srcLang="en-US" label="English" src={resolveMediaUrl(project.captions.en)} default={locale === "en"} />}
-                      </video>
-                    </div>
+                    <ProjectVideo project={project} locale={locale} />
                   </div>
                 )}
 

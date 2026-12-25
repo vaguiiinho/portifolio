@@ -103,7 +103,12 @@ describe('StatsPrismaRepository (Integration)', () => {
     expect(await counter.count()).toBe(0);
 
     await prismaService.project.create({
-      data: { title: 'Case', description: 'Desc', techStack: ['ts'] },
+      data: {
+        slug: 'case',
+        title: 'Case',
+        description: 'Desc',
+        techStack: ['ts'],
+      },
     });
 
     expect(await counter.count()).toBe(1);

@@ -6,6 +6,7 @@ export function mapApiProjectToPortfolioProject(project: ApiProject, locale: Loc
   const content = project.localizedContent?.[locale] ?? project.localizedContent?.pt
   return {
     id: project.id,
+    slug: project.slug,
     title: content?.title ?? project.title,
     description: content?.description ?? project.description,
     imageUrl: project.imageUrl ?? undefined,

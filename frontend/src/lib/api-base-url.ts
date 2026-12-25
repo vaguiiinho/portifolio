@@ -16,6 +16,11 @@ function isServerSide() {
   return typeof window === 'undefined'
 }
 
+/** Endereço da API acessível pelo navegador, também quando o HTML é montado no servidor. */
+export function getPublicApiBaseUrl() {
+  return normalizeBaseUrl(process.env.NEXT_PUBLIC_API_URL) ?? '/api'
+}
+
 export function getApiBaseUrlCandidates() {
   const publicBaseUrl = normalizeBaseUrl(process.env.NEXT_PUBLIC_API_URL)
 
@@ -23,7 +28,7 @@ export function getApiBaseUrlCandidates() {
     ? normalizeBaseUrl(process.env.API_INTERNAL_URL) ??
       (isAbsoluteBaseUrl(publicBaseUrl) ? publicBaseUrl : undefined) ??
       'http://api:3001'
-    : publicBaseUrl ?? '/api'
+    : getPublicApiBaseUrl()
 
   if (!isServerSide()) {
     return [primary]

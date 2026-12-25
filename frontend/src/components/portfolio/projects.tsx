@@ -11,12 +11,10 @@ import type { Locale } from "@/lib/locale"
 interface ProjectsProps {
   showHeader?: boolean
   showActions?: boolean
-  showCreateAction?: boolean
-  showProjectDetails?: boolean
   locale: Locale
 }
 
-export function Projects({ showHeader = true, showActions = true, showCreateAction = false, showProjectDetails = false, locale }: ProjectsProps) {
+export function Projects({ showHeader = true, showActions = true, locale }: ProjectsProps) {
   const projectsContent = getProjectsContent(locale)
 
   return (
@@ -39,7 +37,7 @@ export function Projects({ showHeader = true, showActions = true, showCreateActi
           </div>
         )}
 
-        <ProjectsGallery allowCreate={showCreateAction} showProjectDetails={showProjectDetails} locale={locale} />
+        <ProjectsGallery locale={locale} />
       </Container>
     </section>
   )

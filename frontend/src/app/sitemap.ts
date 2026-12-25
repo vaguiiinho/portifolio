@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
-import { portfolioRoutes } from "@/lib/routes"
+import { fetchProjects } from "@/lib/api"
+import { portfolioRoutes, projectPath } from "@/lib/routes"
 import { fetchSiteConfig, siteDefaults } from "@/lib/site-config"
 import { hasServicesContent } from "@/lib/site-content"
 
@@ -7,12 +8,15 @@ import { hasServicesContent } from "@/lib/site-content"
 export const dynamic = "force-dynamic"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const config = await fetchSiteConfig()
+  // Com a API fora do ar, o sitemap ainda lista as páginas fixas.
+  const [config, cases] = await Promise.all([fetchSiteConfig(), fetchProjects().catch(() => [])])
   const { home, projects, services, about, contact, resume } = portfolioRoutes
   // /servicos responde 404 enquanto não houver conteúdo cadastrado.
   const showServices = hasServicesContent(config.servicesContent, "pt")
 
-  return [home, projects, ...(showServices ? [services] : []), about, contact, resume].map((path) => ({
+  const casePaths = cases.map(({ slug }) => projectPath(slug))
+
+  return [home, projects, ...casePaths, ...(showServices ? [services] : []), about, contact, resume].map((path) => ({
     url: `${siteDefaults.url}${path}`,
   }))
 }

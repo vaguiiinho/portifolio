@@ -3,6 +3,7 @@ import { ProjectsController } from './projects.controller';
 import { CreateProject } from '../application/create-project';
 import { ListProjects } from '../application/list-projects';
 import { FindProject } from '../application/find-project';
+import { FindProjectBySlug } from '../application/find-project-by-slug';
 import { UpdateProject } from '../application/update-project';
 import { DeleteProject } from '../application/delete-project';
 import { AuthGuard } from '../../auth/presentation/guards/auth.guard';
@@ -15,6 +16,7 @@ describe('ProjectsController', () => {
   let mockCreateProject: jest.Mocked<CreateProject>;
   let mockListProjects: jest.Mocked<ListProjects>;
   let mockFindProject: jest.Mocked<FindProject>;
+  const mockFindBySlug = { execute: jest.fn() };
   let mockUpdateProject: jest.Mocked<UpdateProject>;
   let mockDeleteProject: jest.Mocked<DeleteProject>;
 
@@ -38,6 +40,7 @@ describe('ProjectsController', () => {
         { provide: CreateProject, useValue: mockCreate },
         { provide: ListProjects, useValue: mockList },
         { provide: FindProject, useValue: mockFind },
+        { provide: FindProjectBySlug, useValue: mockFindBySlug },
         { provide: UpdateProject, useValue: mockUpdate },
         { provide: DeleteProject, useValue: mockDelete },
         { provide: TOKEN_SERVICE, useValue: mockTokenService },
@@ -64,6 +67,7 @@ describe('ProjectsController', () => {
       const mockProjects = [
         {
           id: '1',
+          slug: 'title',
           title: 'Title',
           description: 'Desc',
           techStack: ['Tech'],
@@ -86,6 +90,7 @@ describe('ProjectsController', () => {
     it('should return project if found', async () => {
       const mockProject = {
         id: '1',
+        slug: 'title',
         title: 'Title',
         description: 'Desc',
         techStack: ['Tech'],
@@ -111,11 +116,24 @@ describe('ProjectsController', () => {
     });
   });
 
+  describe('findBySlug', () => {
+    it('should look the project up by its public slug', async () => {
+      const project = { id: '1', slug: 'loja', techStack: ['Tech'] };
+      mockFindBySlug.execute.mockResolvedValue(project);
+
+      const result = await controller.findBySlug('loja');
+
+      expect(mockFindBySlug.execute).toHaveBeenCalledWith({ slug: 'loja' });
+      expect(result).toEqual(project);
+    });
+  });
+
   describe('create', () => {
     it('should create project', async () => {
       const dto = { title: 'Title', description: 'Desc', techStack: ['Tech'] };
       const mockProject = {
         id: '1',
+        slug: 'title',
         title: 'Title',
         description: 'Desc',
         techStack: ['Tech'],
@@ -145,6 +163,7 @@ describe('ProjectsController', () => {
       } as never;
       const mockProject = {
         id: '1',
+        slug: 'title',
         ...dto,
         githubUrl: '',
         liveUrl: '',
@@ -186,6 +205,7 @@ describe('ProjectsController', () => {
       const dto = { title: 'New Title' };
       const mockProject = {
         id: '1',
+        slug: 'title',
         title: 'New Title',
         description: 'Desc',
         techStack: ['Tech'],

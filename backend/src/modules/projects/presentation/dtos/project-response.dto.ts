@@ -5,6 +5,7 @@ import type {
 
 export interface ProjectResponseDto {
   id: string;
+  slug: string;
   title: string;
   description: string;
   techStack: string[];
