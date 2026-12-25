@@ -21,7 +21,7 @@ export interface SiteConfig {
 }
 
 export const siteDefaults = {
-  domain: 'localhost:3000',
+  url: 'https://portfolio.kangaroo-tech.net',
   email: 'vaguiiinho5@gmail.com',
   github: 'https://github.com/vaguiiinho',
   linkedin: 'https://www.linkedin.com/in/vagner-silv4/',

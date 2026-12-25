@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = locale === "en" ? `${siteName} | Full Stack Developer` : `${siteName} | Desenvolvedor Full Stack`
 
   return {
-    metadataBase: new URL(`https://${siteDefaults.domain}`),
+    metadataBase: new URL(siteDefaults.url),
     title,
     description,
     generator: 'Next.js',
@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: 'website',
       locale: locale === "en" ? 'en_US' : 'pt_BR',
-      url: `https://${siteDefaults.domain}`,
+      url: siteDefaults.url,
       siteName: title,
       title,
       description,
@@ -60,7 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
       'max-video-preview': -1,
     },
     alternates: {
-      canonical: `https://${siteDefaults.domain}`,
+      canonical: siteDefaults.url,
     },
   }
 }

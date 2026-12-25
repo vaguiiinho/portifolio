@@ -23,6 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
         ? "Manage portfolio content and review key metrics from one place."
         : "Gerencie o conteúdo do portfólio e revise métricas-chave em um único lugar.",
     path: "/admin",
+    noIndex: true,
   })
 }
 

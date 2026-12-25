@@ -53,7 +53,10 @@ export default async function Image() {
         <div
           style={{
             position: "absolute",
-            inset: 40,
+            top: 40,
+            right: 40,
+            bottom: 40,
+            left: 40,
             border: "1px solid rgba(255,255,255,0.10)",
             borderRadius: 36,
             background: "linear-gradient(135deg, rgba(15,23,42,0.82), rgba(15,23,42,0.45))",
@@ -66,8 +69,8 @@ export default async function Image() {
           <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 820 }}>
             <div
               style={{
-                display: "inline-flex",
-                width: "fit-content",
+                display: "flex",
+                alignSelf: "flex-start",
                 alignItems: "center",
                 gap: 12,
                 borderRadius: 999,
@@ -85,6 +88,8 @@ export default async function Image() {
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <h1
                 style={{
+                  display: "flex",
+                  flexDirection: "column",
                   margin: 0,
                   fontSize: 72,
                   lineHeight: 0.95,
@@ -92,9 +97,8 @@ export default async function Image() {
                   fontWeight: 800,
                 }}
               >
-                {content.title}
-                <br />
-                {content.titleHighlight}
+                <span>{content.title}</span>
+                <span>{content.titleHighlight}</span>
               </h1>
               <p
                 style={{
@@ -135,7 +139,9 @@ export default async function Image() {
                 border: "1px solid rgba(96, 165, 250, 0.35)",
                 background: "rgba(59, 130, 246, 0.12)",
                 padding: "18px 22px",
-                textAlign: "right",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-end",
                 minWidth: 250,
               }}
             >
