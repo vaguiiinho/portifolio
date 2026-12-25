@@ -50,8 +50,8 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 820 }}>
           <div
             style={{
-              display: "inline-flex",
-              width: "fit-content",
+              display: "flex",
+              alignSelf: "flex-start",
               borderRadius: 999,
               border: "1px solid rgba(255,255,255,0.12)",
               background: "rgba(255,255,255,0.06)",
@@ -65,6 +65,8 @@ export default async function Image() {
 
           <h1
             style={{
+              display: "flex",
+              flexDirection: "column",
               margin: 0,
               fontSize: 66,
               lineHeight: 0.98,
@@ -72,9 +74,8 @@ export default async function Image() {
               fontWeight: 800,
             }}
           >
-            {content.title}
-            <br />
-            {content.titleLine2}
+            <span>{content.title}</span>
+            <span>{content.titleLine2}</span>
           </h1>
 
           <p

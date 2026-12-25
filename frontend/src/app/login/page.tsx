@@ -17,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
         ? "Authenticate to manage portfolio content."
         : "Autentique-se para gerenciar o conteúdo do portfólio.",
     path: "/login",
+    noIndex: true,
   })
 }
 

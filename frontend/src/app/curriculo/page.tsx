@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `https://${siteDefaults.domain}/curriculo`,
+      canonical: `${siteDefaults.url}/curriculo`,
     },
   }
 }
