@@ -8,8 +8,12 @@ const FALLBACK = 'projeto';
 export class ProjectSlug {
   private constructor(readonly value: string) {}
 
+  static isValid(value: string): boolean {
+    return value.length <= MAX_LENGTH && SLUG_PATTERN.test(value);
+  }
+
   static create(value: string): ProjectSlug {
-    if (value.length > MAX_LENGTH || !SLUG_PATTERN.test(value)) {
+    if (!ProjectSlug.isValid(value)) {
       throw new Error(
         'Project slug must contain only lowercase letters, numbers and hyphens',
       );

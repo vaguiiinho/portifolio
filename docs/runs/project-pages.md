@@ -4,7 +4,7 @@ Branch: `feat/project-pages` · Data: 2026-12-25 · Spec: `docs/specs/project-pa
 
 ## Agentes
 - Orquestrador: spec, arquitetura, tela, implementação e verificação. `planner`, `architect`, `ui-designer`, devs e `tester` não foram acionados, porque o contexto já estava levantado.
-- `reviewer`: rodada única no PR.
+- `reviewer`: rodada única, aprovado sem 🔴. Aplicado: 404 para slug malformado, anel de foco e nomes acessíveis nos cards.
 
 ## Decisões
 - Slug persistido em vez de derivado do título (estabilidade dos links).
@@ -13,7 +13,7 @@ Branch: `feat/project-pages` · Data: 2026-12-25 · Spec: `docs/specs/project-pa
 - `frontend/Dockerfile`: `.next` pertence ao usuário `node`, para gravar o cache de imagens.
 
 ## Estado final
-- Backend: 40 suítes / 162 testes, 12 e2e de auth e projetos, eslint, typecheck e build PASS.
+- Backend: 40 suítes / 165 testes, 12 e2e de auth e projetos, eslint, typecheck e build PASS.
 - Frontend: eslint, `tsc` e build PASS (sem testes automatizados).
 - Migração aplicada em Postgres 17 com dados no schema antigo (acentos, títulos repetidos, só símbolos); sem diferença para o `schema.prisma`.
 - Telas conferidas em 360px e 1280px.
@@ -24,5 +24,7 @@ Branch: `feat/project-pages` · Data: 2026-12-25 · Spec: `docs/specs/project-pa
 - Domínio público, imagens de compartilhamento (502), `robots.txt` e `sitemap.xml`.
 
 ## Follow-ups
-- Testes automatizados no frontend.
+- Testes automatizados no frontend; e2e do backend no CI.
+- Duas criações simultâneas com o mesmo título: a segunda responde 500 (índice único); tratar como conflito ou tentar de novo.
+- Telas próprias de 404 e erro (`not-found.tsx`, `error.tsx`).
 - Majors das ferramentas de desenvolvimento do backend (10 alertas moderados).

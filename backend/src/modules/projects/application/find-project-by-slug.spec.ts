@@ -27,11 +27,21 @@ describe('FindProjectBySlug', () => {
     expect(result).toEqual(project.toJSON());
   });
 
-  it('throws not found for an unknown or malformed slug', async () => {
+  it('throws not found for an unknown slug', async () => {
     findBySlug.mockResolvedValue(null);
 
-    await expect(service.execute({ slug: 'Não Existe' })).rejects.toThrow(
+    await expect(service.execute({ slug: 'nao-existe' })).rejects.toThrow(
       NotFoundError,
     );
   });
+
+  it.each(['Não Existe', '\u0000', '../loja'])(
+    'throws not found for the malformed slug %p without querying',
+    async (slug) => {
+      findBySlug.mockClear();
+
+      await expect(service.execute({ slug })).rejects.toThrow(NotFoundError);
+      expect(findBySlug).not.toHaveBeenCalled();
+    },
+  );
 });

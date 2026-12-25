@@ -75,7 +75,7 @@ export function ProjectCard({ project, index, locale }: ProjectCardProps) {
               <h2 className="text-lg font-semibold transition-colors group-hover:text-accent">
                 <AppLink
                   href={projectPath(project.slug)}
-                  className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                  className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
                 >
                   {project.title}
                 </AppLink>
@@ -131,13 +131,13 @@ export function ProjectCard({ project, index, locale }: ProjectCardProps) {
               <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-1" />
             </span>
             {project.liveUrl && (
-              <Button as="a" href={project.liveUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="sm" className="relative z-10 rounded-full" metricKey={`project:live:${project.id}`}>
+              <Button as="a" href={project.liveUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="sm" className="relative z-10 rounded-full" metricKey={`project:live:${project.id}`} aria-label={`${projectContent.modal.viewLiveDemoText}: ${project.title}`}>
                 <ExternalLink className="h-4 w-4" />
                 {projectContent.modal.viewLiveDemoText}
               </Button>
             )}
             {project.githubUrl && (
-              <Button as="a" href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="sm" className="relative z-10 rounded-full" metricKey={`project:source:${project.id}`}>
+              <Button as="a" href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="sm" className="relative z-10 rounded-full" metricKey={`project:source:${project.id}`} aria-label={`${projectContent.modal.viewSourceCodeText}: ${project.title}`}>
                 <Github className="h-4 w-4" />
                 {projectContent.modal.viewSourceCodeText}
               </Button>
